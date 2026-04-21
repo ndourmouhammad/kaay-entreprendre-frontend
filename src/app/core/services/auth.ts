@@ -77,4 +77,17 @@ export class AuthService {
 
     return null; // Si on ne trouve rien
   }
+
+  // Obtenir le nom de l'utilisateur depuis le token JWT
+  getUserName(): string | null {
+    const token = this.getToken();
+    if (!token) return null;
+
+    const decodedToken = this.decodeToken(token);
+    if (!decodedToken) return null;
+
+    // Essayer différents champs possibles dans le JWT (sans 'sub' qui contient l'email)
+    return decodedToken.name
+      || null;
+  }
 }
