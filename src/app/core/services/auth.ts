@@ -9,11 +9,13 @@ export class AuthService {
   private http = inject(HttpClient);
 
   // L'IP de ton serveur AWS !
-  private apiUrl = 'http://16.170.251.147:8085/api/auth';
+  // private apiUrl = 'http://16.170.251.147:8085/api/auth';
+  private apiUrlLogin = 'http://localhost:8080/api/auth';
+  private apiUrlRegister = 'http://localhost:8080/api/users';
 
   // Méthode pour se connecter
   login(credentials: any): Observable<any> {
-    return this.http.post(`${this.apiUrl}/login`, credentials).pipe(
+    return this.http.post(`${this.apiUrlLogin}/login`, credentials).pipe(
       tap((response: any) => {
         if (response.token) {
           this.saveToken(response.token);
@@ -40,5 +42,11 @@ export class AuthService {
   // Se déconnecter
   logout(): void {
     localStorage.removeItem('jwt_token');
+  }
+
+  // Méthode pour s'inscrire
+  register(userData: any): Observable<any> {
+    // Assure-toi que cette URL correspond bien à ton @PostMapping d'inscription côté Spring Boot !
+    return this.http.post(`${this.apiUrlRegister}/register`, userData);
   }
 }

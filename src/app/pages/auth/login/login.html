@@ -1,0 +1,125 @@
+<div class="login-container">
+
+  <!-- ========== PANNEAU GAUCHE : BRAND ========== -->
+  <div class="brand-panel">
+    <!-- Image de fond avec overlay sombre -->
+    <div class="brand-overlay"></div>
+
+    <!-- Contenu centré -->
+    <div class="brand-content">
+      <!-- Logo -->
+      <div class="brand-logo">
+        <div class="logo-icon">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <path d="M8 8L20 20L8 32" stroke="#E8A838" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M32 8L20 20L32 32" stroke="#1B3A4B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-kaay">KAAY</span>
+          <span class="logo-entreprendre">ENTREPRENDRE</span>
+        </div>
+      </div>
+
+      <!-- Slogan -->
+      <h1 class="brand-slogan">
+        Transformez vos idées en entreprises à succès avec l'accompagnement qu'il vous faut.
+      </h1>
+    </div>
+  </div>
+
+  <!-- ========== PANNEAU DROIT : FORMULAIRE ========== -->
+  <div class="form-panel">
+    <div class="form-wrapper">
+
+      <!-- Titres -->
+      <div class="form-header">
+        <h2 class="form-title">Bienvenue</h2>
+        <p class="form-subtitle">Connectez-vous à votre compte</p>
+      </div>
+
+      <!-- Message d'erreur -->
+      <div *ngIf="errorMessage" class="error-message">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+          <path d="M8 1a7 7 0 100 14A7 7 0 008 1zm-.75 4.25a.75.75 0 011.5 0v3a.75.75 0 01-1.5 0v-3zm.75 6.25a.75.75 0 100-1.5.75.75 0 000 1.5z"/>
+        </svg>
+        <span>{{ errorMessage }}</span>
+      </div>
+
+      <!-- Formulaire -->
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+
+        <!-- Champ Email -->
+        <div class="form-group">
+          <label for="email" class="form-label">Email</label>
+          <div class="input-wrapper">
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              placeholder="Entrez votre email..."
+              class="form-input"
+              [class.input-error]="loginForm.get('email')?.invalid && loginForm.get('email')?.touched"
+            >
+          </div>
+        </div>
+
+        <!-- Champ Mot de passe -->
+        <div class="form-group">
+          <label for="password" class="form-label">Mot de passe</label>
+          <div class="input-wrapper">
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              id="password"
+              formControlName="password"
+              placeholder="••••••••••••••"
+              class="form-input"
+              [class.input-error]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
+            >
+            <button type="button" class="toggle-password" (click)="togglePassword()">
+              <!-- Icône oeil -->
+              <svg *ngIf="!showPassword" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              <svg *ngIf="showPassword" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/>
+                <line x1="1" y1="1" x2="23" y2="23"/>
+              </svg>
+            </button>
+          </div>
+          <div class="password-footer">
+            <a routerLink="/forgot-password" class="forgot-password">Mot de passe oublié ?</a>
+          </div>
+        </div>
+
+        <!-- Bouton de connexion -->
+        <div class="form-actions">
+          <button
+            type="submit"
+            [disabled]="loginForm.invalid || isLoading"
+            class="btn-login"
+            id="login-submit-btn"
+          >
+            <span *ngIf="!isLoading">Se connecter</span>
+            <span *ngIf="isLoading" class="loading-state">
+              <svg class="spinner" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <circle cx="12" cy="12" r="10" stroke-dasharray="31.4" stroke-dashoffset="10"/>
+              </svg>
+              Connexion...
+            </span>
+          </button>
+        </div>
+
+      </form>
+
+      <!-- Lien d'inscription -->
+      <div class="signup-link">
+        <span>Pas encore de compte ?</span>
+        <a routerLink="/register">Créer un compte</a>
+      </div>
+
+    </div>
+  </div>
+
+</div>
