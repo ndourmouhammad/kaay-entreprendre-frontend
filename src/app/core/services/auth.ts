@@ -10,6 +10,7 @@ export class AuthService {
 
   // L'IP de ton serveur AWS !
   // private apiUrl = 'http://16.170.251.147:8085/api/auth';
+  // private apiUrlRegister = 'http://16.170.251.147:8085/api/users';
   private apiUrlLogin = 'http://localhost:8080/api/auth';
   private apiUrlRegister = 'http://localhost:8080/api/users';
 
@@ -48,5 +49,32 @@ export class AuthService {
   register(userData: any): Observable<any> {
     // Assure-toi que cette URL correspond bien à ton @PostMapping d'inscription côté Spring Boot !
     return this.http.post(`${this.apiUrlRegister}/register`, userData);
+  }
+
+  // Méthode pour décoder le JWT sans bibliothèque externe
+  private decodeToken(token: string): any {
+    try {
+      const payload = token.split('.')[1];
+      const decodedJson = atob(payload); // 'atob' décode le Base64
+      return JSON.parse(decodedJson);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  // Obtenir le rôle de l'utilisateur actuel
+  getUserRole(): string | null {
+    const token = this.getToken();
+    if (!token) return null;
+
+    const decodedToken = this.decodeToken(token);
+
+    if (decodedToken?.roles && Array.isArray(decodedToken.roles) && decodedToken.roles.length > 0) {
+
+      const authority = decodedToken.roles[0].authority;
+      return authority.replace('ROLE_', '');
+    }
+
+    return null; // Si on ne trouve rien
   }
 }

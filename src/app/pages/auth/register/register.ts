@@ -58,7 +58,7 @@ export class Register {
         },
         error: (err) => {
           this.isLoading = false;
-          this.errorMessage = "Erreur lors de l'inscription. L'email est peut-être déjà utilisé.";
+          this.errorMessage = "Erreur lors de l'inscription.";
           console.error('Erreur:', err);
         }
       });

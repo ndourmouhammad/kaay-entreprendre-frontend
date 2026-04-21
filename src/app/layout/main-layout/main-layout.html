@@ -1,0 +1,60 @@
+<div class="flex h-screen bg-gray-50 font-sans">
+
+  <aside class="w-64 bg-white border-r border-gray-200 flex flex-col">
+    <div class="p-6 flex items-center justify-center border-b border-gray-100">
+      <h1 class="text-2xl font-extrabold text-orange-500 flex items-center gap-2">
+        <span>&gt;&lt;</span> KAAY
+      </h1>
+    </div>
+
+    <nav class="flex-1 p-4 space-y-2 mt-4">
+
+      <a routerLink="/dashboard" routerLinkActive="bg-orange-50 border-r-4 border-orange-500 text-orange-600 font-bold" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors">
+        🏠 Accueil
+      </a>
+
+      <ng-container *ngIf="userRole === 'NOVICE'">
+        <a routerLink="/trouver-mentor" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors">
+          🔍 Trouver un Mentor
+        </a>
+        <a routerLink="/mes-demandes" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors">
+          📄 Mes Demandes
+        </a>
+      </ng-container>
+
+      <ng-container *ngIf="userRole === 'MENTOR'">
+        <a routerLink="/demandes-recues" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors">
+          📥 Demandes Reçues
+        </a>
+        <a routerLink="/mes-guides" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors">
+          📚 Mes Guides
+        </a>
+      </ng-container>
+
+      <a href="#" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors">
+        💬 Forum
+      </a>
+    </nav>
+  </aside>
+
+  <div class="flex-1 flex flex-col overflow-hidden">
+
+    <header class="h-20 bg-white border-b border-gray-200 flex items-center justify-between px-8">
+      <h2 class="text-xl font-bold text-gray-800">Espace {{ userRole === 'MENTOR' ? 'Mentor' : 'Novice' }}</h2>
+
+      <div class="flex items-center gap-6">
+        <button class="text-gray-500 hover:text-orange-500 text-xl">🔔</button>
+        <div class="flex items-center gap-3 border-l pl-6">
+          <div class="w-10 h-10 rounded-full bg-slate-800 text-white flex items-center justify-center font-bold">
+            👤
+          </div>
+          <button (click)="logout()" class="text-sm font-medium text-red-500 hover:underline">Déconnexion</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 overflow-y-auto p-8">
+      <router-outlet></router-outlet> </main>
+
+  </div>
+</div>
