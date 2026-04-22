@@ -1,0 +1,111 @@
+<!-- ===== Mes Demandes d'Accompagnement - Novice ===== -->
+<div style="display: flex; flex-direction: column; gap: 24px;">
+
+  <!-- ===== Cartes Statistiques ===== -->
+  <div [style.display]="'grid'" [style.gridTemplateColumns]="isMobile ? '1fr' : 'repeat(3, 1fr)'" style="gap: 20px;">
+
+    <!-- Mentors attribués -->
+    <div [style.flexDirection]="isMobile ? 'row' : 'column'" [style.justifyContent]="isMobile ? 'space-between' : 'center'" style="background: #E8F5EC; border: 1.5px solid #C8E6D0; border-radius: 14px; padding: 24px 20px; display: flex; align-items: center; text-align: center;">
+      <h3 style="font-size: 0.95rem; font-weight: 700; color: #2E8547;" [style.marginBottom]="isMobile ? '0' : '8px'">Mentors attribués</h3>
+      <span [style.fontSize]="isMobile ? '1.8rem' : '2.8rem'" style="font-weight: 800; color: #2E8547; line-height: 1;">{{ stats.acceptees }}</span>
+    </div>
+
+    <!-- En attente de réponse -->
+    <div [style.flexDirection]="isMobile ? 'row' : 'column'" [style.justifyContent]="isMobile ? 'space-between' : 'center'" style="background: #FFF8E7; border: 1.5px solid #FAE8C0; border-radius: 14px; padding: 24px 20px; display: flex; align-items: center; text-align: center;">
+      <h3 style="font-size: 0.95rem; font-weight: 700; color: #E8942E;" [style.marginBottom]="isMobile ? '0' : '8px'">En attente de réponse</h3>
+      <span [style.fontSize]="isMobile ? '1.8rem' : '2.8rem'" style="font-weight: 800; color: #E8942E; line-height: 1;">{{ stats.enAttente }}</span>
+    </div>
+
+    <!-- Demandes Totales -->
+    <div [style.flexDirection]="isMobile ? 'row' : 'column'" [style.justifyContent]="isMobile ? 'space-between' : 'center'" style="background: #EDEFF3; border: 1.5px solid #D8DCE3; border-radius: 14px; padding: 24px 20px; display: flex; align-items: center; text-align: center;">
+      <h3 style="font-size: 0.95rem; font-weight: 700; color: #1B3A5C;" [style.marginBottom]="isMobile ? '0' : '8px'">Demandes Totales</h3>
+      <span [style.fontSize]="isMobile ? '1.8rem' : '2.8rem'" style="font-weight: 800; color: #1B3A5C; line-height: 1;">{{ stats.totales }}</span>
+    </div>
+
+  </div>
+
+  <!-- ===== Contenu du tableau ===== -->
+  <div style="background: #FFFFFF; border-radius: 14px; border: 1.5px solid #E5E7EB; overflow: hidden;">
+
+    <!-- Loading -->
+    <div *ngIf="isLoading" style="display: flex; align-items: center; justify-content: center; gap: 12px; padding: 48px; color: #6B7280;">
+      Chargement des demandes...
+    </div>
+
+    <!-- ====== DESKTOP TABLE ====== -->
+    <table *ngIf="!isLoading && demandes.length > 0 && !isMobile" style="width: 100%; border-collapse: collapse; text-align: left;">
+      <thead>
+        <tr style="background: #F9FAFB; border-bottom: 2px solid #D1D8E0;">
+          <th style="padding: 16px 24px; font-size: 0.85rem; font-weight: 700; color: #1B3A5C;">Mentor ciblé</th>
+          <th style="padding: 16px 24px; font-size: 0.85rem; font-weight: 700; color: #1B3A5C;">Date de la demande</th>
+          <th style="padding: 16px 24px; font-size: 0.85rem; font-weight: 700; color: #1B3A5C;">Sujet / Projet</th>
+          <th style="padding: 16px 24px; font-size: 0.85rem; font-weight: 700; color: #1B3A5C;">Statut</th>
+          <th style="padding: 16px 24px; font-size: 0.85rem; font-weight: 700; color: #1B3A5C; text-align: right;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let demande of demandes" style="border-bottom: 1px solid #F0F1F3;">
+          <td style="padding: 16px 24px; font-size: 0.875rem; font-weight: 600; color: #1B3A5C;">{{ demande.mentorName }}</td>
+          <td style="padding: 16px 24px; font-size: 0.875rem; color: #4B5563; white-space: nowrap;">{{ formatDate(demande.createdAt) }}</td>
+          <td style="padding: 16px 24px; font-size: 0.875rem; color: #4B5563; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ demande.message }}</td>
+          <td style="padding: 16px 24px;">
+            <span *ngIf="demande.statut === 'ACCEPTEE'" style="display: inline-block; padding: 4px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; background: #DEF5E5; color: #1D6F37;">Acceptée</span>
+            <span *ngIf="demande.statut === 'EN_ATTENTE'" style="display: inline-block; padding: 4px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; background: #FFF3D6; color: #C67D0A;">En attente</span>
+            <span *ngIf="demande.statut === 'REFUSEE'" style="display: inline-block; padding: 4px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; background: #FDECEC; color: #C0392B;">Refusée</span>
+            <span *ngIf="demande.statut === 'ANNULEE'" style="display: inline-block; padding: 4px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; background: #F0F1F3; color: #6B7280;">Annulée</span>
+          </td>
+          <td style="padding: 16px 24px; text-align: right;">
+            <button *ngIf="demande.statut === 'ACCEPTEE'" style="padding: 7px 16px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; background: #E8942E; color: #FFFFFF; border: none; cursor: pointer; font-family: inherit;">Voir le contact</button>
+            <span *ngIf="demande.statut !== 'ACCEPTEE'" style="color: #D1D5DB;">—</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ====== MOBILE CARDS ====== -->
+    <div *ngIf="!isLoading && demandes.length > 0 && isMobile">
+      <div *ngFor="let demande of demandes" style="padding: 16px 20px; border-bottom: 1px solid #F0F1F3;">
+
+        <!-- Header: Nom + Statut -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid #F5F6FA;">
+          <span style="font-weight: 700; font-size: 0.9rem; color: #1B3A5C;">{{ demande.mentorName }}</span>
+          <span *ngIf="demande.statut === 'ACCEPTEE'" style="display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; background: #DEF5E5; color: #1D6F37;">Acceptée</span>
+          <span *ngIf="demande.statut === 'EN_ATTENTE'" style="display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; background: #FFF3D6; color: #C67D0A;">En attente</span>
+          <span *ngIf="demande.statut === 'REFUSEE'" style="display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; background: #FDECEC; color: #C0392B;">Refusée</span>
+          <span *ngIf="demande.statut === 'ANNULEE'" style="display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; background: #F0F1F3; color: #6B7280;">Annulée</span>
+        </div>
+
+        <!-- Date -->
+        <div style="display: flex; justify-content: space-between; padding: 5px 0;">
+          <span style="font-size: 0.75rem; font-weight: 600; color: #9CA3AF; text-transform: uppercase; letter-spacing: 0.5px;">Date</span>
+          <span style="font-size: 0.85rem; color: #4B5563;">{{ formatDate(demande.createdAt) }}</span>
+        </div>
+
+        <!-- Sujet -->
+        <div style="display: flex; justify-content: space-between; padding: 5px 0;">
+          <span style="font-size: 0.75rem; font-weight: 600; color: #9CA3AF; text-transform: uppercase; letter-spacing: 0.5px;">Sujet</span>
+          <span style="font-size: 0.85rem; color: #4B5563; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right;">{{ demande.message }}</span>
+        </div>
+
+        <!-- Actions -->
+        <div *ngIf="demande.statut === 'ACCEPTEE'" style="margin-top: 14px; padding-top: 14px; border-top: 1px dashed #E5E7EB;">
+          <button style="width: 100%; padding: 10px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; background: #E8942E; color: #FFFFFF; border: none; cursor: pointer; font-family: inherit;">Voir le contact</button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!isLoading && demandes.length === 0" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 56px 24px; text-align: center;">
+      <svg style="width: 48px; height: 48px; color: #D1D5DB; margin-bottom: 16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+        <polyline points="14 2 14 8 20 8"/>
+        <line x1="16" y1="13" x2="8" y2="13"/>
+        <line x1="16" y1="17" x2="8" y2="17"/>
+      </svg>
+      <p style="font-size: 1rem; font-weight: 600; color: #1B3A5C; margin-bottom: 6px;">Aucune demande pour le moment</p>
+      <p style="font-size: 0.85rem; color: #9CA3AF; max-width: 320px;">Trouvez un mentor et envoyez votre première demande d'accompagnement.</p>
+    </div>
+
+  </div>
+</div>

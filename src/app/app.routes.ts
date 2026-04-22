@@ -1,23 +1,30 @@
 import { Routes } from '@angular/router';
-import {Login} from './pages/auth/login/login';
-import {authGuard} from './core/guards/auth-guard';
-import {Dashboard} from './pages/dashboard/dashboard';
-import {Register} from './pages/auth/register/register';
-import {MainLayout} from './layout/main-layout/main-layout';
+import { Login } from './pages/auth/login/login';
+import { authGuard } from './core/guards/auth-guard';
+import { Dashboard } from './pages/dashboard/dashboard';
+import { Register } from './pages/auth/register/register';
+import { MainLayout } from './layout/main-layout/main-layout';
+import { MesDemandes } from './pages/novice/mes-demandes/mes-demandes';
+import { DemandesRecues } from './pages/mentor/demandes-recues/demandes-recues';
+import { Home } from './pages/home/home';
 
 export const routes: Routes = [
+  // Page d'accueil publique (portail SaaS)
+  { path: '', component: Home, pathMatch: 'full' },
+
+  // Authentification
   { path: 'login', component: Login },
   { path: 'register', component: Register },
 
+  // Espace protégé (dashboard)
   {
     path: '',
     component: MainLayout,
-    canActivate: [authGuard], // On protège tout le layout
+    canActivate: [authGuard],
     children: [
       { path: 'dashboard', component: Dashboard },
-      // Plus tard, nous ajouterons ici : 'mes-demandes', 'demandes-recues', etc.
+      { path: 'mes-demandes', component: MesDemandes },
+      { path: 'demandes-recues', component: DemandesRecues }
     ]
-  },
-
-  { path: '', redirectTo: '/login', pathMatch: 'full' }
+  }
 ];

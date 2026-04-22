@@ -1,0 +1,275 @@
+<!-- ===== KAAY ENTREPRENDRE - Landing Page ===== -->
+<div style="font-family: 'Poppins', sans-serif; color: #1B3A5C; overflow-x: hidden;">
+
+  <!-- ══════════ NAVBAR ══════════ -->
+  <nav [style.background]="scrolled ? 'rgba(255,255,255,0.97)' : 'transparent'"
+       [style.boxShadow]="scrolled ? '0 2px 20px rgba(0,0,0,0.06)' : 'none'"
+       style="position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 16px 0; transition: all 300ms ease;">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between;">
+
+      <!-- Logo -->
+      <a routerLink="/" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+        <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+          <path d="M8 8L20 20L8 32" stroke="#E8A838" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M32 8L20 20L32 32" stroke="#1B3A4B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div style="display: flex; flex-direction: column; line-height: 1.1;">
+          <span style="font-size: 1.15rem; font-weight: 800; color: #1B3A5C; letter-spacing: 0.5px;">KAAY</span>
+          <span style="font-size: 0.5rem; font-weight: 600; color: #E8942E; letter-spacing: 2px;">ENTREPRENDRE</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <div *ngIf="!isMobile" style="display: flex; align-items: center; gap: 32px;">
+        <a href="#features" style="font-size: 0.88rem; font-weight: 500; color: #4B5563; text-decoration: none;">Fonctionnalités</a>
+        <a href="#how-it-works" style="font-size: 0.88rem; font-weight: 500; color: #4B5563; text-decoration: none;">Comment ça marche</a>
+        <a href="#stats" style="font-size: 0.88rem; font-weight: 500; color: #4B5563; text-decoration: none;">Chiffres</a>
+        <a routerLink="/login" style="font-size: 0.88rem; font-weight: 600; color: #1B3A5C; text-decoration: none;">Se connecter</a>
+        <a routerLink="/register" style="display: inline-block; padding: 10px 24px; background: #E8942E; color: #FFFFFF; border-radius: 10px; font-size: 0.88rem; font-weight: 600; text-decoration: none;">S'inscrire</a>
+      </div>
+
+      <!-- Mobile Burger -->
+      <button *ngIf="isMobile" (click)="toggleMobileMenu()" style="background: none; border: none; padding: 8px; cursor: pointer;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1B3A5C" stroke-width="2" stroke-linecap="round">
+          <line *ngIf="!isMobileMenu" x1="3" y1="6" x2="21" y2="6"/>
+          <line *ngIf="!isMobileMenu" x1="3" y1="12" x2="21" y2="12"/>
+          <line *ngIf="!isMobileMenu" x1="3" y1="18" x2="21" y2="18"/>
+          <line *ngIf="isMobileMenu" x1="6" y1="6" x2="18" y2="18"/>
+          <line *ngIf="isMobileMenu" x1="6" y1="18" x2="18" y2="6"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div *ngIf="isMobileMenu && isMobile" style="background: #FFFFFF; border-top: 1px solid #E5E7EB; padding: 20px 24px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.08);">
+      <a href="#features" (click)="toggleMobileMenu()" style="font-size: 0.95rem; font-weight: 500; color: #4B5563; text-decoration: none; padding: 8px 0;">Fonctionnalités</a>
+      <a href="#how-it-works" (click)="toggleMobileMenu()" style="font-size: 0.95rem; font-weight: 500; color: #4B5563; text-decoration: none; padding: 8px 0;">Comment ça marche</a>
+      <a href="#stats" (click)="toggleMobileMenu()" style="font-size: 0.95rem; font-weight: 500; color: #4B5563; text-decoration: none; padding: 8px 0;">Chiffres</a>
+      <div style="display: flex; gap: 12px; padding-top: 8px; border-top: 1px solid #F0F1F3;">
+        <a routerLink="/login" style="flex: 1; text-align: center; padding: 12px; border: 2px solid #1B3A5C; border-radius: 10px; font-size: 0.88rem; font-weight: 600; color: #1B3A5C; text-decoration: none;">Se connecter</a>
+        <a routerLink="/register" style="flex: 1; text-align: center; padding: 12px; background: #E8942E; border-radius: 10px; font-size: 0.88rem; font-weight: 600; color: #FFFFFF; text-decoration: none; border: 2px solid #E8942E;">S'inscrire</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══════════ HERO SECTION ══════════ -->
+  <section style="min-height: 100vh; display: flex; align-items: center; background: linear-gradient(135deg, #F8FAFF 0%, #FFF8F0 50%, #F0F7FF 100%); padding-top: 80px;">
+    <div [style.flexDirection]="isMobile ? 'column' : 'row'" style="max-width: 1200px; margin: 0 auto; padding: 40px 24px; display: flex; align-items: center; gap: 48px;">
+
+      <!-- Left: Text Content -->
+      <div [style.textAlign]="isMobile ? 'center' : 'left'" style="flex: 1;">
+        <div style="display: inline-block; padding: 6px 16px; background: rgba(232,148,46,0.12); border-radius: 20px; margin-bottom: 20px;">
+          <span style="font-size: 0.78rem; font-weight: 600; color: #E8942E;">🚀 La plateforme #1 d'accompagnement entrepreneurial</span>
+        </div>
+
+        <h1 [style.fontSize]="isMobile ? '2rem' : '3.2rem'" style="font-weight: 800; color: #1B3A5C; line-height: 1.15; margin-bottom: 20px;">
+          Transformez vos idées en
+          <span style="color: #E8942E;">entreprises à succès</span>
+        </h1>
+
+        <p [style.fontSize]="isMobile ? '0.95rem' : '1.1rem'" style="color: #6B7280; line-height: 1.7; margin-bottom: 32px; max-width: 520px;" [style.margin]="isMobile ? '0 auto 32px' : '0 0 32px'">
+          Kaay Entreprendre connecte les porteurs de projets avec des mentors expérimentés pour un accompagnement personnalisé. Rejoignez la communauté et donnez vie à vos ambitions.
+        </p>
+
+        <div [style.justifyContent]="isMobile ? 'center' : 'flex-start'" style="display: flex; gap: 14px; flex-wrap: wrap;">
+          <a routerLink="/register" style="display: inline-block; padding: 14px 32px; background: #E8942E; color: #FFFFFF; border-radius: 12px; font-size: 0.95rem; font-weight: 700; text-decoration: none; box-shadow: 0 4px 14px rgba(232,148,46,0.35);">
+            Commencer gratuitement →
+          </a>
+          <a href="#how-it-works" style="display: inline-block; padding: 14px 32px; border: 2px solid #1B3A5C; color: #1B3A5C; border-radius: 12px; font-size: 0.95rem; font-weight: 600; text-decoration: none;">
+            Comment ça marche
+          </a>
+        </div>
+
+        <!-- Mini stats -->
+        <div [style.justifyContent]="isMobile ? 'center' : 'flex-start'" style="display: flex; gap: 32px; margin-top: 40px; flex-wrap: wrap;">
+          <div>
+            <div style="font-size: 1.5rem; font-weight: 800; color: #1B3A5C;">500+</div>
+            <div style="font-size: 0.75rem; color: #9CA3AF;">Entrepreneurs</div>
+          </div>
+          <div style="width: 1px; background: #E5E7EB;"></div>
+          <div>
+            <div style="font-size: 1.5rem; font-weight: 800; color: #E8942E;">150+</div>
+            <div style="font-size: 0.75rem; color: #9CA3AF;">Mentors</div>
+          </div>
+          <div style="width: 1px; background: #E5E7EB;"></div>
+          <div>
+            <div style="font-size: 1.5rem; font-weight: 800; color: #2E8547;">95%</div>
+            <div style="font-size: 0.75rem; color: #9CA3AF;">Satisfaction</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Illustration -->
+      <div *ngIf="!isMobile" style="flex: 1; display: flex; justify-content: center;">
+        <img src="images/hero-illustration.png" alt="Entrepreneurs collaborant" style="max-width: 100%; height: auto; border-radius: 20px; filter: drop-shadow(0 20px 40px rgba(27,58,92,0.12));">
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ FEATURES SECTION ══════════ -->
+  <section id="features" style="padding: 100px 0; background: #FFFFFF;">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 0 24px;">
+
+      <!-- Section Header -->
+      <div style="text-align: center; margin-bottom: 60px;">
+        <span style="display: inline-block; padding: 6px 16px; background: rgba(46,133,71,0.1); border-radius: 20px; font-size: 0.78rem; font-weight: 600; color: #2E8547; margin-bottom: 16px;">FONCTIONNALITÉS</span>
+        <h2 [style.fontSize]="isMobile ? '1.6rem' : '2.2rem'" style="font-weight: 800; color: #1B3A5C; margin-bottom: 16px;">
+          Tout ce qu'il faut pour <span style="color: #E8942E;">réussir</span>
+        </h2>
+        <p style="font-size: 1rem; color: #6B7280; max-width: 560px; margin: 0 auto;">
+          Notre plateforme offre tous les outils nécessaires pour accompagner les entrepreneurs à chaque étape de leur parcours.
+        </p>
+      </div>
+
+      <!-- Features Grid -->
+      <div [style.gridTemplateColumns]="isMobile ? '1fr' : 'repeat(2, 1fr)'" style="display: grid; gap: 24px;">
+        <div *ngFor="let f of features" style="padding: 32px; border-radius: 16px; border: 1.5px solid #E5E7EB; background: #FAFBFC; transition: all 300ms ease;"
+             class="feature-card">
+
+          <!-- Icon -->
+          <div style="width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px;"
+               [style.background]="f.icon === 'mentor' ? 'rgba(232,148,46,0.12)' : f.icon === 'match' ? 'rgba(27,58,92,0.1)' : f.icon === 'forum' ? 'rgba(46,133,71,0.1)' : 'rgba(232,148,46,0.08)'">
+            <!-- Mentor -->
+            <svg *ngIf="f.icon === 'mentor'" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E8942E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/>
+            </svg>
+            <!-- Match -->
+            <svg *ngIf="f.icon === 'match'" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1B3A5C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <!-- Forum -->
+            <svg *ngIf="f.icon === 'forum'" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2E8547" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+            </svg>
+            <!-- Guide -->
+            <svg *ngIf="f.icon === 'guide'" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E8942E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>
+            </svg>
+          </div>
+
+          <h3 style="font-size: 1.1rem; font-weight: 700; color: #1B3A5C; margin-bottom: 10px;">{{ f.title }}</h3>
+          <p style="font-size: 0.9rem; color: #6B7280; line-height: 1.65;">{{ f.desc }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ HOW IT WORKS ══════════ -->
+  <section id="how-it-works" style="padding: 100px 0; background: linear-gradient(180deg, #F5F6FA 0%, #FFFFFF 100%);">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 0 24px;">
+
+      <div style="text-align: center; margin-bottom: 60px;">
+        <span style="display: inline-block; padding: 6px 16px; background: rgba(232,148,46,0.12); border-radius: 20px; font-size: 0.78rem; font-weight: 600; color: #E8942E; margin-bottom: 16px;">COMMENT ÇA MARCHE</span>
+        <h2 [style.fontSize]="isMobile ? '1.6rem' : '2.2rem'" style="font-weight: 800; color: #1B3A5C; margin-bottom: 16px;">
+          Lancez-vous en <span style="color: #E8942E;">3 étapes</span>
+        </h2>
+        <p style="font-size: 1rem; color: #6B7280; max-width: 480px; margin: 0 auto;">
+          De l'inscription au premier accompagnement, c'est simple et rapide.
+        </p>
+      </div>
+
+      <!-- Steps -->
+      <div [style.flexDirection]="isMobile ? 'column' : 'row'" style="display: flex; gap: 32px; justify-content: center;">
+        <div *ngFor="let step of steps" style="flex: 1; text-align: center; padding: 36px 28px; background: #FFFFFF; border-radius: 18px; border: 1.5px solid #E5E7EB; position: relative;" class="step-card">
+          <div style="width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, #E8942E, #F5A94D); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; font-weight: 800; margin: 0 auto 20px; box-shadow: 0 4px 12px rgba(232,148,46,0.3);">
+            {{ step.num }}
+          </div>
+          <h3 style="font-size: 1.05rem; font-weight: 700; color: #1B3A5C; margin-bottom: 10px;">{{ step.title }}</h3>
+          <p style="font-size: 0.88rem; color: #6B7280; line-height: 1.6;">{{ step.desc }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ STATS SECTION ══════════ -->
+  <section id="stats" style="padding: 80px 0; background: #1B3A5C;">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 0 24px;">
+      <div [style.gridTemplateColumns]="isMobile ? 'repeat(2, 1fr)' : 'repeat(4, 1fr)'" style="display: grid; gap: 40px; text-align: center;">
+        <div *ngFor="let s of stats">
+          <div style="font-size: 2.5rem; font-weight: 800; color: #E8942E; margin-bottom: 6px;">{{ s.value }}</div>
+          <div style="font-size: 0.88rem; color: rgba(255,255,255,0.7);">{{ s.label }}</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ CTA SECTION ══════════ -->
+  <section style="padding: 100px 0; background: #FFFFFF;">
+    <div style="max-width: 800px; margin: 0 auto; padding: 0 24px; text-align: center;">
+      <h2 [style.fontSize]="isMobile ? '1.6rem' : '2.2rem'" style="font-weight: 800; color: #1B3A5C; margin-bottom: 16px;">
+        Prêt à donner vie à votre <span style="color: #E8942E;">projet</span> ?
+      </h2>
+      <p style="font-size: 1rem; color: #6B7280; margin-bottom: 36px; max-width: 540px; margin-left: auto; margin-right: auto;">
+        Rejoignez des centaines d'entrepreneurs qui ont transformé leurs idées en entreprises florissantes grâce à Kaay Entreprendre.
+      </p>
+      <div [style.flexDirection]="isMobile ? 'column' : 'row'" style="display: flex; gap: 14px; justify-content: center;">
+        <a routerLink="/register" style="display: inline-block; padding: 16px 40px; background: #E8942E; color: #FFFFFF; border-radius: 12px; font-size: 1rem; font-weight: 700; text-decoration: none; box-shadow: 0 4px 14px rgba(232,148,46,0.35);">
+          Créer un compte gratuitement
+        </a>
+        <a routerLink="/login" style="display: inline-block; padding: 16px 40px; border: 2px solid #1B3A5C; color: #1B3A5C; border-radius: 12px; font-size: 1rem; font-weight: 600; text-decoration: none;">
+          J'ai déjà un compte
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer style="padding: 48px 0 24px; background: #0F2438; color: rgba(255,255,255,0.6);">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 0 24px;">
+
+      <div [style.flexDirection]="isMobile ? 'column' : 'row'" [style.gap]="isMobile ? '32px' : '60px'" style="display: flex; margin-bottom: 40px;">
+
+        <!-- Brand -->
+        <div style="flex: 1.5;">
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 16px;">
+            <svg width="32" height="32" viewBox="0 0 40 40" fill="none">
+              <path d="M8 8L20 20L8 32" stroke="#E8A838" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M32 8L20 20L32 32" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div style="display: flex; flex-direction: column; line-height: 1.1;">
+              <span style="font-size: 1rem; font-weight: 800; color: #FFFFFF;">KAAY</span>
+              <span style="font-size: 0.45rem; font-weight: 600; color: #E8942E; letter-spacing: 2px;">ENTREPRENDRE</span>
+            </div>
+          </div>
+          <p style="font-size: 0.85rem; line-height: 1.7; max-width: 300px;">
+            La plateforme de référence pour l'accompagnement entrepreneurial au Sénégal. Connecter, accompagner, réussir.
+          </p>
+        </div>
+
+        <!-- Links -->
+        <div>
+          <h4 style="font-size: 0.85rem; font-weight: 700; color: #FFFFFF; margin-bottom: 16px;">Plateforme</h4>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <a href="#features" style="font-size: 0.82rem; color: rgba(255,255,255,0.6); text-decoration: none;">Fonctionnalités</a>
+            <a href="#how-it-works" style="font-size: 0.82rem; color: rgba(255,255,255,0.6); text-decoration: none;">Comment ça marche</a>
+            <a routerLink="/register" style="font-size: 0.82rem; color: rgba(255,255,255,0.6); text-decoration: none;">Inscription</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 style="font-size: 0.85rem; font-weight: 700; color: #FFFFFF; margin-bottom: 16px;">Ressources</h4>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <a href="#" style="font-size: 0.82rem; color: rgba(255,255,255,0.6); text-decoration: none;">Guides</a>
+            <a href="#" style="font-size: 0.82rem; color: rgba(255,255,255,0.6); text-decoration: none;">Forum</a>
+            <a href="#" style="font-size: 0.82rem; color: rgba(255,255,255,0.6); text-decoration: none;">Blog</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 style="font-size: 0.85rem; font-weight: 700; color: #FFFFFF; margin-bottom: 16px;">Contact</h4>
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <span style="font-size: 0.82rem;">contact&#64;kaayentreprendre.sn</span>
+            <span style="font-size: 0.82rem;">Dakar, Sénégal</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Divider + Copyright -->
+      <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; text-align: center;">
+        <p style="font-size: 0.78rem; color: rgba(255,255,255,0.4);">
+          © 2026 Kaay Entreprendre. Tous droits réservés.
+        </p>
+      </div>
+    </div>
+  </footer>
+</div>

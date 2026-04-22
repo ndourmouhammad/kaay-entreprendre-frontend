@@ -22,19 +22,19 @@ export class MainLayout implements OnInit {
 
   // Menu items dynamiques selon le rôle
   noviceMenuItems = [
-    { label: 'Accueil', route: '/dashboard', icon: 'home' },
-    { label: 'Trouver un Mentor', route: '/trouver-mentor', icon: 'search' },
-    { label: 'Mes Demandes', route: '/mes-demandes', icon: 'document' },
-    { label: 'Forum', route: '/forum', icon: 'forum' },
-    { label: 'Guide', route: '/guide', icon: 'guide' },
+    { label: 'Accueil', pageTitle: 'Accueil', route: '/dashboard', icon: 'home' },
+    { label: 'Trouver un Mentor', pageTitle: 'Trouver un Mentor', route: '/trouver-mentor', icon: 'search' },
+    { label: 'Mes Demandes', pageTitle: "Mes Demandes d'Accompagnement", route: '/mes-demandes', icon: 'document' },
+    { label: 'Forum', pageTitle: 'Forum', route: '/forum', icon: 'forum' },
+    { label: 'Guide', pageTitle: 'Guide', route: '/guide', icon: 'guide' },
   ];
 
   mentorMenuItems = [
-    { label: 'Accueil', route: '/dashboard', icon: 'home' },
-    { label: 'Mes novices', route: '/mes-novices', icon: 'users' },
-    { label: 'Demandes Reçues', route: '/demandes-recues', icon: 'inbox' },
-    { label: 'Forum', route: '/forum', icon: 'forum' },
-    { label: 'Guide', route: '/guide', icon: 'guide' },
+    { label: 'Accueil', pageTitle: 'Accueil', route: '/dashboard', icon: 'home' },
+    { label: 'Mes novices', pageTitle: 'Mes novices', route: '/mes-novices', icon: 'users' },
+    { label: 'Demandes Reçues', pageTitle: 'Demandes Reçues', route: '/demandes-recues', icon: 'inbox' },
+    { label: 'Forum', pageTitle: 'Forum', route: '/forum', icon: 'forum' },
+    { label: 'Guide', pageTitle: 'Guide', route: '/guide', icon: 'guide' },
   ];
 
   menuItems = computed(() => {
@@ -60,7 +60,7 @@ export class MainLayout implements OnInit {
     const menuItem = [...this.noviceMenuItems, ...this.mentorMenuItems]
       .find(item => url.includes(item.route));
     if (menuItem) {
-      this.pageTitle.set(menuItem.label);
+      this.pageTitle.set(menuItem.pageTitle);
     }
   }
 

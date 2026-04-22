@@ -86,8 +86,8 @@ export class AuthService {
     const decodedToken = this.decodeToken(token);
     if (!decodedToken) return null;
 
-    // Essayer différents champs possibles dans le JWT (sans 'sub' qui contient l'email)
     return decodedToken.name
       || null;
   }
+  
 }

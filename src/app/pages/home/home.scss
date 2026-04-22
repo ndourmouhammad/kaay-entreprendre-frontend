@@ -1,0 +1,31 @@
+/* ===== Kaay Entreprendre - Landing Page ===== */
+
+:host {
+  display: block;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* Hover effects for feature cards */
+.feature-card:hover {
+  border-color: #E8942E !important;
+  box-shadow: 0 8px 24px rgba(232, 148, 46, 0.1);
+  transform: translateY(-4px);
+}
+
+/* Hover effects for step cards */
+.step-card:hover {
+  border-color: #E8942E !important;
+  box-shadow: 0 8px 24px rgba(232, 148, 46, 0.1);
+  transform: translateY(-4px);
+}
+
+/* Link hover effects */
+a:hover {
+  opacity: 0.85;
+}
+
+/* Smooth scroll */
+:host ::ng-deep html {
+  scroll-behavior: smooth;
+}
