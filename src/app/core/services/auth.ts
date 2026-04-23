@@ -94,4 +94,12 @@ export class AuthService {
   getProfile(): Observable<any> {
     return this.http.get(`${this.apiUrlRegister}/me`);
   }
+
+  // Mettre à jour le profil avec upload
+  updateProfileWithUpload(name: string, adresse: string, telephone: string, formData: FormData): Observable<any> {
+    let url = `${this.apiUrlRegister}/me/upload?name=${encodeURIComponent(name)}`;
+    if (adresse) url += `&adresse=${encodeURIComponent(adresse)}`;
+    if (telephone) url += `&telephone=${encodeURIComponent(telephone)}`;
+    return this.http.post(url, formData);
+  }
 }

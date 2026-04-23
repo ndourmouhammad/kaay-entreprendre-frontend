@@ -282,11 +282,26 @@ $radius-xl: 20px;
   }
 }
 
-.doc-action {
-  color: $gray-400;
+.action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: none;
+  background: $gray-100;
+  color: $gray-500;
+  cursor: pointer;
   transition: all 200ms ease;
+  text-decoration: none;
 
-  svg { width: 20px; height: 20px; }
+  svg { width: 18px; height: 18px; }
+
+  &:hover {
+    background: rgba($orange, 0.1);
+    color: $orange;
+  }
 }
 
 .loading-state, .error-state {
@@ -319,4 +334,68 @@ $radius-xl: 20px;
   height: 48px;
   color: #E74C3C;
   margin-bottom: 16px;
+}
+
+// ─── Edit Mode Styles ───
+.form-input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1.5px solid $gray-300;
+  background: $white;
+  font-size: 0.95rem;
+  color: $navy;
+  font-family: inherit;
+  transition: all 200ms ease;
+
+  &:focus {
+    outline: none;
+    border-color: $orange;
+    box-shadow: 0 0 0 3px rgba($orange, 0.1);
+  }
+
+  &::placeholder {
+    color: $gray-400;
+  }
+}
+
+.btn-save, .btn-cancel {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 200ms ease;
+  border: none;
+  font-family: inherit;
+}
+
+.btn-save {
+  background: $orange;
+  color: $white;
+
+  &:hover:not(:disabled) {
+    background: darken($orange, 5%);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.btn-cancel {
+  background: $white;
+  color: $gray-600;
+  border: 1px solid $gray-300;
+
+  &:hover:not(:disabled) {
+    background: $gray-50;
+    color: $navy;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
 }
