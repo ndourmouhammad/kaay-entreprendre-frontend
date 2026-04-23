@@ -31,6 +31,11 @@ export class DemandeService {
     return this.http.get<any[]>(`${this.apiUrl}/mentors`);
   }
 
+  // Récupérer la liste de mes novices
+  getNovices(): Observable<any[]> {
+    return this.http.get<any[]>(`${this.apiUrl}/mes-novices`);
+  }
+
   // Créer une demande d'accompagnement
   createDemande(dto: { mentorId: number; message: string }): Observable<any> {
     return this.http.post(this.apiUrl, dto);

@@ -1,0 +1,118 @@
+<!-- ===== Mes Novices - Mentor ===== -->
+<div class="mes-novices-page">
+
+  <!-- ===== Hero Section ===== -->
+  <div class="hero-section">
+    <div class="hero-content">
+      <div class="hero-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 00-3-3.87"/>
+          <path d="M16 3.13a4 4 0 010 7.75"/>
+        </svg>
+      </div>
+      <div class="hero-text">
+        <h2>Mes novices accompagnés</h2>
+        <p>Retrouvez ici la liste des entrepreneurs que vous avez accepté d'accompagner. Vous pouvez consulter leurs informations et les contacter directement.</p>
+      </div>
+    </div>
+
+    <!-- Barre de recherche -->
+    <div class="search-bar">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input
+        type="text"
+        class="search-input"
+        placeholder="Rechercher un novice par nom, email..."
+        [(ngModel)]="searchQuery"
+        (input)="filterNovices()"
+        id="search-novice"
+      />
+      <span class="result-count" *ngIf="!isLoading">{{ filteredNovices.length }} novice{{ filteredNovices.length > 1 ? 's' : '' }}</span>
+    </div>
+  </div>
+
+  <!-- ===== Loading State ===== -->
+  <div *ngIf="isLoading" class="loading-state">
+    <div class="loading-spinner"></div>
+    <p>Chargement de vos novices...</p>
+  </div>
+
+  <!-- ===== Grille des novices ===== -->
+  <div *ngIf="!isLoading && filteredNovices.length > 0">
+    <div class="novices-grid" [class.mobile]="isMobile">
+      <div
+        *ngFor="let novice of paginatedNovices"
+        class="novice-card"
+      >
+        <!-- Avatar -->
+        <div class="novice-avatar" [style.background]="getAvatarColor(novice.name)">
+          <span>{{ getInitials(novice.name) }}</span>
+        </div>
+
+        <!-- Infos -->
+        <div class="novice-info">
+          <h3 class="novice-name">{{ novice.name }}</h3>
+          <p class="novice-email" *ngIf="novice.email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+            {{ novice.email }}
+          </p>
+          <p class="novice-sector" *ngIf="novice.secteurActivite">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+              <path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/>
+            </svg>
+            {{ novice.secteurActivite }}
+          </p>
+        </div>
+
+        <!-- CTA -->
+        <div class="novice-cta">
+          <a *ngIf="novice.email" [href]="'mailto:' + novice.email" class="btn-contact">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"/>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+            Envoyer un email
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pagination Controls -->
+    <div *ngIf="totalPages > 1" class="pagination-container">
+      <button (click)="prevPage()" [disabled]="currentPage === 1" class="btn-page-nav" [class.disabled]="currentPage === 1">Précédent</button>
+      
+      <div class="page-numbers">
+        <button *ngFor="let page of pages" (click)="goToPage(page)" class="btn-page-number" [class.active]="currentPage === page">
+          {{ page }}
+        </button>
+      </div>
+
+      <button (click)="nextPage()" [disabled]="currentPage === totalPages" class="btn-page-nav" [class.disabled]="currentPage === totalPages">Suivant</button>
+    </div>
+  </div>
+
+  <!-- ===== Empty State ===== -->
+  <div *ngIf="!isLoading && filteredNovices.length === 0" class="empty-state">
+    <div class="empty-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+        <circle cx="9" cy="7" r="4"/>
+        <path d="M23 21v-2a4 4 0 00-3-3.87"/>
+        <path d="M16 3.13a4 4 0 010 7.75"/>
+      </svg>
+    </div>
+    <p class="empty-title" *ngIf="searchQuery">Aucun novice trouvé pour "{{ searchQuery }}"</p>
+    <p class="empty-title" *ngIf="!searchQuery">Vous n'avez pas encore de novices</p>
+    <p class="empty-text">Lorsqu'un novice vous enverra une demande et que vous l'accepterez, il apparaîtra ici.</p>
+  </div>
+
+</div>

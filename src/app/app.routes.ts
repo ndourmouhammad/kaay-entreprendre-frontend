@@ -7,6 +7,7 @@ import { MainLayout } from './layout/main-layout/main-layout';
 import { MesDemandes } from './pages/novice/mes-demandes/mes-demandes';
 import { TrouverMentor } from './pages/novice/trouver-mentor/trouver-mentor';
 import { DemandesRecues } from './pages/mentor/demandes-recues/demandes-recues';
+import { MesNovices } from './pages/mentor/mes-novices/mes-novices';
 import { Home } from './pages/home/home';
 
 export const routes: Routes = [
@@ -26,7 +27,8 @@ export const routes: Routes = [
       { path: 'dashboard', component: Dashboard },
       { path: 'trouver-mentor', component: TrouverMentor },
       { path: 'mes-demandes', component: MesDemandes },
-      { path: 'demandes-recues', component: DemandesRecues }
+      { path: 'demandes-recues', component: DemandesRecues },
+      { path: 'mes-novices', component: MesNovices }
     ]
   }
 ];
