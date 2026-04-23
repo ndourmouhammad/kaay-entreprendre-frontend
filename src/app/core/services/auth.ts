@@ -90,4 +90,8 @@ export class AuthService {
       || null;
   }
   
+  // Obtenir le profil complet de l'utilisateur connecté
+  getProfile(): Observable<any> {
+    return this.http.get(`${this.apiUrlRegister}/me`);
+  }
 }
