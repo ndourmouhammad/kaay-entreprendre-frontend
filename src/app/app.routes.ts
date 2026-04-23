@@ -5,6 +5,7 @@ import { Dashboard } from './pages/dashboard/dashboard';
 import { Register } from './pages/auth/register/register';
 import { MainLayout } from './layout/main-layout/main-layout';
 import { MesDemandes } from './pages/novice/mes-demandes/mes-demandes';
+import { TrouverMentor } from './pages/novice/trouver-mentor/trouver-mentor';
 import { DemandesRecues } from './pages/mentor/demandes-recues/demandes-recues';
 import { Home } from './pages/home/home';
 
@@ -23,6 +24,7 @@ export const routes: Routes = [
     canActivate: [authGuard],
     children: [
       { path: 'dashboard', component: Dashboard },
+      { path: 'trouver-mentor', component: TrouverMentor },
       { path: 'mes-demandes', component: MesDemandes },
       { path: 'demandes-recues', component: DemandesRecues }
     ]

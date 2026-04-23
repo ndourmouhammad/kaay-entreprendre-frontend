@@ -25,4 +25,14 @@ export class DemandeService {
   updateStatut(id: number, statut: string): Observable<any> {
     return this.http.patch(`${this.apiUrl}/${id}/statut`, { statut });
   }
+
+  // Récupérer la liste des mentors disponibles
+  getMentors(): Observable<any[]> {
+    return this.http.get<any[]>(`${this.apiUrl}/mentors`);
+  }
+
+  // Créer une demande d'accompagnement
+  createDemande(dto: { mentorId: number; message: string }): Observable<any> {
+    return this.http.post(this.apiUrl, dto);
+  }
 }

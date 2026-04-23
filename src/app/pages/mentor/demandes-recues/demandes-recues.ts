@@ -16,6 +16,10 @@ export class DemandesRecues implements OnInit {
   isLoading: boolean = true;
   isMobile: boolean = false;
 
+  // Pagination
+  currentPage: number = 1;
+  pageSize: number = 4;
+
   stats = {
     enCours: 0,
     nouvelles: 0,
@@ -58,6 +62,34 @@ export class DemandesRecues implements OnInit {
     this.stats.traitees = this.demandes.filter(d =>
       d.statut === 'ACCEPTEE' || d.statut === 'REFUSEE' || d.statut === 'ANNULEE'
     ).length;
+  }
+
+  // ─── Pagination ───
+  get totalPages(): number {
+    return Math.ceil(this.demandes.length / this.pageSize);
+  }
+
+  get paginatedDemandes(): any[] {
+    const start = (this.currentPage - 1) * this.pageSize;
+    return this.demandes.slice(start, start + this.pageSize);
+  }
+
+  get pages(): number[] {
+    return Array.from({ length: this.totalPages }, (_, i) => i + 1);
+  }
+
+  goToPage(page: number) {
+    if (page >= 1 && page <= this.totalPages) {
+      this.currentPage = page;
+    }
+  }
+
+  nextPage() {
+    if (this.currentPage < this.totalPages) this.currentPage++;
+  }
+
+  prevPage() {
+    if (this.currentPage > 1) this.currentPage--;
   }
 
   formatDate(dateString: string): string {

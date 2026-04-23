@@ -44,7 +44,7 @@
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let demande of demandes" style="border-bottom: 1px solid #F0F1F3;">
+        <tr *ngFor="let demande of paginatedDemandes" style="border-bottom: 1px solid #F0F1F3;">
           <td style="padding: 16px 24px; font-size: 0.875rem; font-weight: 600; color: #1B3A5C;">{{ demande.mentorName }}</td>
           <td style="padding: 16px 24px; font-size: 0.875rem; color: #4B5563; white-space: nowrap;">{{ formatDate(demande.createdAt) }}</td>
           <td style="padding: 16px 24px; font-size: 0.875rem; color: #4B5563; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ demande.message }}</td>
@@ -64,7 +64,7 @@
 
     <!-- ====== MOBILE CARDS ====== -->
     <div *ngIf="!isLoading && demandes.length > 0 && isMobile">
-      <div *ngFor="let demande of demandes" style="padding: 16px 20px; border-bottom: 1px solid #F0F1F3;">
+      <div *ngFor="let demande of paginatedDemandes" style="padding: 16px 20px; border-bottom: 1px solid #F0F1F3;">
 
         <!-- Header: Nom + Statut -->
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid #F5F6FA;">
@@ -93,6 +93,19 @@
         </div>
 
       </div>
+    </div>
+
+    <!-- Pagination Controls -->
+    <div *ngIf="totalPages > 1" style="display: flex; justify-content: center; align-items: center; padding: 16px; gap: 8px; border-top: 1px solid #E5E7EB; background: #F9FAFB;">
+      <button (click)="prevPage()" [disabled]="currentPage === 1" style="padding: 6px 12px; border-radius: 6px; border: 1px solid #D1D5DB; background: #FFFFFF; cursor: pointer; color: #4B5563; font-weight: 500;" [style.opacity]="currentPage === 1 ? '0.5' : '1'">Précédent</button>
+      
+      <div style="display: flex; gap: 4px;">
+        <button *ngFor="let page of pages" (click)="goToPage(page)" [style.background]="currentPage === page ? '#E8942E' : '#FFFFFF'" [style.color]="currentPage === page ? '#FFFFFF' : '#4B5563'" [style.border]="currentPage === page ? '1px solid #E8942E' : '1px solid #D1D5DB'" style="width: 32px; height: 32px; border-radius: 6px; cursor: pointer; font-weight: 600; display: flex; align-items: center; justify-content: center;">
+          {{ page }}
+        </button>
+      </div>
+
+      <button (click)="nextPage()" [disabled]="currentPage === totalPages" style="padding: 6px 12px; border-radius: 6px; border: 1px solid #D1D5DB; background: #FFFFFF; cursor: pointer; color: #4B5563; font-weight: 500;" [style.opacity]="currentPage === totalPages ? '0.5' : '1'">Suivant</button>
     </div>
 
     <!-- Empty State -->

@@ -2,6 +2,7 @@ import { Component, inject, OnInit, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, Router, NavigationEnd } from '@angular/router';
 import { AuthService } from '../../core/services/auth';
+import { DemandeService } from '../../core/services/demande';
 import { filter } from 'rxjs';
 
 @Component({
@@ -14,11 +15,13 @@ import { filter } from 'rxjs';
 export class MainLayout implements OnInit {
   private authService = inject(AuthService);
   private router = inject(Router);
+  private demandeService = inject(DemandeService);
 
   userRole = signal<string | null>('');
   userName = signal<string>('Utilisateur');
   pageTitle = signal<string>('Accueil');
   sidebarCollapsed = signal<boolean>(false);
+  notificationCount = signal<number>(0);
 
   // Menu items dynamiques selon le rôle
   noviceMenuItems = [
@@ -50,10 +53,39 @@ export class MainLayout implements OnInit {
       filter(event => event instanceof NavigationEnd)
     ).subscribe((event: NavigationEnd) => {
       this.updatePageTitle(event.urlAfterRedirects);
+      // Rafraîchir les notifications à chaque navigation
+      this.loadNotificationCount();
     });
 
     // Titre initial
     this.updatePageTitle(this.router.url);
+
+    // Charger les notifications
+    this.loadNotificationCount();
+  }
+
+  private loadNotificationCount() {
+    const role = this.userRole();
+
+    if (role === 'MENTOR') {
+      // Mentor : nombre de demandes EN_ATTENTE reçues
+      this.demandeService.getDemandesRecues().subscribe({
+        next: (demandes) => {
+          const count = demandes.filter(d => d.statut === 'EN_ATTENTE').length;
+          this.notificationCount.set(count);
+        },
+        error: () => this.notificationCount.set(0)
+      });
+    } else {
+      // Novice : nombre de demandes avec réponse (ACCEPTEE ou REFUSEE)
+      this.demandeService.getMesDemandes().subscribe({
+        next: (demandes) => {
+          const count = demandes.filter(d => d.statut === 'ACCEPTEE' || d.statut === 'REFUSEE').length;
+          this.notificationCount.set(count);
+        },
+        error: () => this.notificationCount.set(0)
+      });
+    }
   }
 
   private updatePageTitle(url: string) {

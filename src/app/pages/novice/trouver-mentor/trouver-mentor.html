@@ -1,0 +1,212 @@
+<!-- ===== Trouver un Mentor - Novice ===== -->
+<div class="trouver-mentor-page">
+
+  <!-- ===== Hero Section ===== -->
+  <div class="hero-section">
+    <div class="hero-content">
+      <div class="hero-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+      </div>
+      <div class="hero-text">
+        <h2>Trouvez le mentor idéal</h2>
+        <p>Parcourez notre réseau de mentors expérimentés et envoyez-leur une demande d'accompagnement personnalisée.</p>
+      </div>
+    </div>
+
+    <!-- Barre de recherche -->
+    <div class="search-bar">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input
+        type="text"
+        class="search-input"
+        placeholder="Rechercher par nom, secteur d'activité..."
+        [(ngModel)]="searchQuery"
+        (input)="filterMentors()"
+        id="search-mentor"
+      />
+      <span class="result-count" *ngIf="!isLoading">{{ filteredMentors.length }} mentor{{ filteredMentors.length > 1 ? 's' : '' }}</span>
+    </div>
+  </div>
+
+  <!-- ===== Loading State ===== -->
+  <div *ngIf="isLoading" class="loading-state">
+    <div class="loading-spinner"></div>
+    <p>Chargement des mentors...</p>
+  </div>
+
+  <!-- ===== Grille des mentors ===== -->
+  <div *ngIf="!isLoading && filteredMentors.length > 0" class="mentors-grid" [class.mobile]="isMobile">
+    <div
+      *ngFor="let mentor of filteredMentors"
+      class="mentor-card"
+      (click)="openModal(mentor)"
+    >
+      <!-- Avatar -->
+      <div class="mentor-avatar" [style.background]="getAvatarColor(mentor.name)">
+        <span>{{ getInitials(mentor.name) }}</span>
+      </div>
+
+      <!-- Infos -->
+      <div class="mentor-info">
+        <h3 class="mentor-name">{{ mentor.name }}</h3>
+        <p class="mentor-sector" *ngIf="mentor.secteurActivite">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+            <path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/>
+          </svg>
+          {{ mentor.secteurActivite }}
+        </p>
+        <p class="mentor-email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+          {{ mentor.email }}
+        </p>
+      </div>
+
+      <!-- CTA -->
+      <div class="mentor-cta">
+        <button class="btn-demande">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+          Demander un accompagnement
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Empty State ===== -->
+  <div *ngIf="!isLoading && filteredMentors.length === 0" class="empty-state">
+    <div class="empty-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+        <circle cx="9" cy="7" r="4"/>
+        <path d="M23 21v-2a4 4 0 00-3-3.87"/>
+        <path d="M16 3.13a4 4 0 010 7.75"/>
+      </svg>
+    </div>
+    <p class="empty-title" *ngIf="searchQuery">Aucun mentor trouvé pour "{{ searchQuery }}"</p>
+    <p class="empty-title" *ngIf="!searchQuery">Aucun mentor disponible pour le moment</p>
+    <p class="empty-text">Revenez bientôt, notre communauté de mentors grandit chaque jour.</p>
+  </div>
+
+</div>
+
+<!-- ===== MODAL - Demande d'accompagnement ===== -->
+<div class="modal-overlay" *ngIf="showModal" (click)="closeModal()">
+  <div class="modal-container" (click)="$event.stopPropagation()">
+
+    <!-- Success State -->
+    <div *ngIf="sendSuccess" class="modal-success">
+      <div class="success-icon-wrapper">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+      <h3>Demande envoyée avec succès !</h3>
+      <p>Votre demande a été envoyée à <strong>{{ selectedMentor?.name }}</strong>. Vous recevrez une notification dès qu'il/elle aura répondu.</p>
+      <button class="btn-close-success" (click)="closeModal()">Fermer</button>
+    </div>
+
+    <!-- Form State -->
+    <div *ngIf="!sendSuccess">
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <div class="modal-header-left">
+          <div class="modal-mentor-avatar" [style.background]="getAvatarColor(selectedMentor?.name)">
+            <span>{{ getInitials(selectedMentor?.name || '') }}</span>
+          </div>
+          <div>
+            <h3 class="modal-title">Demande d'accompagnement</h3>
+            <p class="modal-subtitle">à <strong>{{ selectedMentor?.name }}</strong></p>
+          </div>
+        </div>
+        <button class="modal-close" (click)="closeModal()" aria-label="Fermer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="modal-body">
+        <label class="message-label" for="demande-message">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+          </svg>
+          Votre message
+        </label>
+        <textarea
+          id="demande-message"
+          class="message-textarea"
+          [(ngModel)]="demandeMessage"
+          placeholder="Bonjour, je suis intéressé(e) par un accompagnement dans le cadre de mon projet entrepreneurial. Je souhaiterais bénéficier de vos conseils et de votre expertise pour..."
+          rows="6"
+          maxlength="1000"
+        ></textarea>
+        <div class="char-count">
+          <span [class.warning]="demandeMessage.length > 900">{{ demandeMessage.length }} / 1000</span>
+        </div>
+
+        <!-- Tips -->
+        <div class="tips-box">
+          <div class="tip-header">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="16" x2="12" y2="12"/>
+              <line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+            Conseils pour votre message
+          </div>
+          <ul class="tips-list">
+            <li>Présentez-vous brièvement et décrivez votre projet</li>
+            <li>Expliquez ce que vous recherchez comme accompagnement</li>
+            <li>Mentionnez vos objectifs à court et moyen terme</li>
+          </ul>
+        </div>
+
+        <!-- Error -->
+        <div class="error-message" *ngIf="sendError">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="15" y1="9" x2="9" y2="15"/>
+            <line x1="9" y1="9" x2="15" y2="15"/>
+          </svg>
+          {{ sendError }}
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="modal-footer">
+        <button class="btn-cancel" (click)="closeModal()">Annuler</button>
+        <button
+          class="btn-send"
+          (click)="envoyerDemande()"
+          [disabled]="!demandeMessage.trim() || isSending"
+        >
+          <span *ngIf="!isSending" class="btn-send-content">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"/>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+            Envoyer la demande
+          </span>
+          <span *ngIf="isSending" class="btn-send-loading">
+            <div class="spinner-small"></div>
+            Envoi en cours...
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
