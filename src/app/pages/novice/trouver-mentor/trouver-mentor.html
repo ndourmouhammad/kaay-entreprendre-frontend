@@ -126,8 +126,9 @@
             <span>{{ getInitials(selectedMentor?.name || '') }}</span>
           </div>
           <div>
-            <h3 class="modal-title">Demande d'accompagnement</h3>
-            <p class="modal-subtitle">à <strong>{{ selectedMentor?.name }}</strong></p>
+            <h3 class="modal-title">{{ modalStep === 'VIEW' ? 'Profil du Mentor' : 'Demande d\'accompagnement' }}</h3>
+            <p class="modal-subtitle" *ngIf="modalStep === 'SEND'">à <strong>{{ selectedMentor?.name }}</strong></p>
+            <p class="modal-subtitle" *ngIf="modalStep === 'VIEW'">Informations du mentor</p>
           </div>
         </div>
         <button class="modal-close" (click)="closeModal()" aria-label="Fermer">
@@ -138,8 +139,57 @@
         </button>
       </div>
 
-      <!-- Modal Body -->
-      <div class="modal-body">
+      <!-- Step 1: VIEW PROFILE -->
+      <div class="modal-body profile-view" *ngIf="modalStep === 'VIEW'">
+        <div class="mentor-details">
+          <div class="detail-item">
+            <span class="detail-label">Nom complet</span>
+            <p class="detail-value text-bold">{{ selectedMentor?.name }}</p>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Email</span>
+            <p class="detail-value">{{ selectedMentor?.email }}</p>
+          </div>
+          <div class="detail-item" *ngIf="selectedMentor?.secteurActivite">
+            <span class="detail-label">Secteur d'activité</span>
+            <p class="detail-value">
+              <span class="badge-sector">{{ selectedMentor?.secteurActivite }}</span>
+            </p>
+          </div>
+          <div class="detail-item" *ngIf="selectedMentor?.experience">
+            <span class="detail-label">Expérience</span>
+            <p class="detail-value">{{ selectedMentor?.experience }}</p>
+          </div>
+          <div class="detail-item" *ngIf="selectedMentor?.description">
+            <span class="detail-label">Bio / Présentation</span>
+            <p class="detail-value presentation-text">{{ selectedMentor?.description }}</p>
+          </div>
+        </div>
+
+        <div class="info-notice">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="16" x2="12" y2="12"/>
+            <line x1="12" y1="8" x2="12.01" y2="8"/>
+          </svg>
+          Les coordonnées directes seront partagées une fois que le mentor aura accepté votre demande.
+        </div>
+      </div>
+
+      <!-- Modal Footer for VIEW -->
+      <div class="modal-footer" *ngIf="modalStep === 'VIEW'">
+        <button class="btn-cancel" (click)="closeModal()">Fermer</button>
+        <button class="btn-primary" (click)="goToDemande()">
+          Continuer vers la demande
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; margin-left: 8px;">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Step 2: SEND MESSAGE -->
+      <div class="modal-body" *ngIf="modalStep === 'SEND'">
         <label class="message-label" for="demande-message">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
@@ -187,7 +237,7 @@
       </div>
 
       <!-- Modal Footer -->
-      <div class="modal-footer">
+      <div class="modal-footer" *ngIf="modalStep === 'SEND'">
         <button class="btn-cancel" (click)="closeModal()">Annuler</button>
         <button
           class="btn-send"

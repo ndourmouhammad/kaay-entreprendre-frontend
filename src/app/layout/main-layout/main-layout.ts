@@ -40,8 +40,19 @@ export class MainLayout implements OnInit {
     { label: 'Guide', pageTitle: 'Guide', route: '/guide', icon: 'guide' },
   ];
 
+  adminMenuItems = [
+    { label: 'Accueil', pageTitle: 'Accueil', route: '/dashboard', icon: 'home' },
+    { label: 'Gestion Utilisateurs', pageTitle: 'Administration', route: '/admin-dashboard', icon: 'users' },
+  ];
+
   menuItems = computed(() => {
-    return this.userRole() === 'MENTOR' ? this.mentorMenuItems : this.noviceMenuItems;
+    const role = this.userRole();
+    if (role === 'ADMIN') {
+      return this.adminMenuItems;
+    } else if (role === 'MENTOR') {
+      return this.mentorMenuItems;
+    }
+    return this.noviceMenuItems;
   });
 
   ngOnInit() {
@@ -67,6 +78,11 @@ export class MainLayout implements OnInit {
   private loadNotificationCount() {
     const role = this.userRole();
 
+    if (role === 'ADMIN') {
+      this.notificationCount.set(0);
+      return;
+    }
+
     if (role === 'MENTOR') {
       // Mentor : nombre de demandes EN_ATTENTE reçues
       this.demandeService.getDemandesRecues().subscribe({
@@ -89,7 +105,7 @@ export class MainLayout implements OnInit {
   }
 
   private updatePageTitle(url: string) {
-    const menuItem = [...this.noviceMenuItems, ...this.mentorMenuItems]
+    const menuItem = [...this.noviceMenuItems, ...this.mentorMenuItems, ...this.adminMenuItems]
       .find(item => url.includes(item.route));
     if (menuItem) {
       this.pageTitle.set(menuItem.pageTitle);

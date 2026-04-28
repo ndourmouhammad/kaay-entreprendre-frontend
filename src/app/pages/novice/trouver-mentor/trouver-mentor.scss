@@ -461,6 +461,100 @@ $radius-xl: 20px;
   }
 }
 
+// ─── Profile View in Modal ───
+.profile-view {
+  .mentor-details {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .detail-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+    color: $gray-500;
+  }
+
+  .detail-value {
+    font-size: 0.95rem;
+    color: $navy;
+    margin: 0;
+
+    &.text-bold {
+      font-weight: 600;
+    }
+  }
+
+  .badge-sector {
+    display: inline-flex;
+    padding: 4px 12px;
+    background: rgba($orange, 0.1);
+    color: $orange;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .presentation-text {
+    line-height: 1.5;
+    white-space: pre-line;
+  }
+
+  .info-notice {
+    margin-top: 24px;
+    padding: 12px 16px;
+    background: $gray-50;
+    border-radius: $radius-md;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.8rem;
+    color: $gray-600;
+    line-height: 1.4;
+
+    svg {
+      width: 16px;
+      height: 16px;
+      color: $orange;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+  }
+}
+
+.btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  background: $orange;
+  color: $white;
+  border-radius: $radius-md;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: none;
+  cursor: pointer;
+  transition: all 200ms ease;
+
+  &:hover {
+    background: darken($orange, 5%);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba($orange, 0.2);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
 // ─── Modal Body ───
 .modal-body {
   padding: 24px 28px;

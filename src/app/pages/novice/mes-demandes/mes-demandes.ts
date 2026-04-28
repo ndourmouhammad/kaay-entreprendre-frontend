@@ -1,6 +1,8 @@
 import { Component, OnInit, inject, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { HttpClient } from '@angular/common/http';
 import { DemandeService } from '../../../core/services/demande';
+import { toBackendFileUrl } from '../../../core/utils/files';
 
 @Component({
   selector: 'app-mes-demandes',
@@ -10,11 +12,15 @@ import { DemandeService } from '../../../core/services/demande';
   styleUrl: './mes-demandes.scss'
 })
 export class MesDemandes implements OnInit {
-  private demandeService = inject(DemandeService);
+  private readonly demandeService = inject(DemandeService);
+  private readonly http = inject(HttpClient);
 
   demandes: any[] = [];
   isLoading: boolean = true;
   isMobile: boolean = false;
+
+  selectedDemande: any = null;
+  showContactModal: boolean = false;
 
   // Pagination
   currentPage: number = 1;
@@ -90,6 +96,23 @@ export class MesDemandes implements OnInit {
     if (this.currentPage > 1) this.currentPage--;
   }
 
+  openContactModal(demande: any) {
+    this.selectedDemande = demande;
+    this.showContactModal = true;
+    document.body.style.overflow = 'hidden';
+    if (demande.mentorPhoto) {
+      this.loadSecurePhoto(demande.mentorPhoto);
+    } else {
+      this.secureMentorPhotoUrl = null;
+    }
+  }
+
+  closeContactModal() {
+    this.showContactModal = false;
+    this.selectedDemande = null;
+    document.body.style.overflow = '';
+  }
+
   formatDate(dateString: string): string {
     if (!dateString) return '';
     const date = new Date(dateString);
@@ -111,5 +134,44 @@ export class MesDemandes implements OnInit {
       'ANNULEE': 'Annulée'
     };
     return labels[statut] || statut;
+  }
+
+  // Helper pour construire l'URL complète des fichiers
+  getFileUrl(path: string): string {
+    return toBackendFileUrl(path);
+  }
+
+  secureMentorPhotoUrl: string | null = null;
+
+  loadSecurePhoto(path: string) {
+    if (!path) return;
+    const url = this.getFileUrl(path);
+    this.http.get(url, { responseType: 'blob' }).subscribe({
+      next: (blob) => {
+        if (this.secureMentorPhotoUrl) {
+          URL.revokeObjectURL(this.secureMentorPhotoUrl);
+        }
+        this.secureMentorPhotoUrl = URL.createObjectURL(blob);
+      },
+      error: (err) => console.error('Impossible de charger la photo sécurisée', err)
+    });
+  }
+
+  downloadSecureCv(e: Event, path: string) {
+    e.preventDefault();
+    if (!path) return;
+    const url = this.getFileUrl(path);
+    this.http.get(url, { responseType: 'blob' }).subscribe({
+      next: (blob) => {
+        const objectUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = objectUrl;
+        const filename = path.split('/').pop() || 'cv_mentor.pdf';
+        a.download = filename;
+        a.click();
+        URL.revokeObjectURL(objectUrl);
+      },
+      error: (err) => console.error('Impossible de télécharger le CV', err)
+    });
   }
 }

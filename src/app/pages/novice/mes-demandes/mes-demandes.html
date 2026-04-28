@@ -55,7 +55,7 @@
             <span *ngIf="demande.statut === 'ANNULEE'" style="display: inline-block; padding: 4px 14px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; background: #F0F1F3; color: #6B7280;">Annulée</span>
           </td>
           <td style="padding: 16px 24px; text-align: right;">
-            <button *ngIf="demande.statut === 'ACCEPTEE'" style="padding: 7px 16px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; background: #E8942E; color: #FFFFFF; border: none; cursor: pointer; font-family: inherit;">Voir le contact</button>
+            <button (click)="openContactModal(demande)" *ngIf="demande.statut === 'ACCEPTEE'" style="padding: 7px 16px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; background: #E8942E; color: #FFFFFF; border: none; cursor: pointer; font-family: inherit;">Voir le contact</button>
             <span *ngIf="demande.statut !== 'ACCEPTEE'" style="color: #D1D5DB;">—</span>
           </td>
         </tr>
@@ -89,7 +89,7 @@
 
         <!-- Actions -->
         <div *ngIf="demande.statut === 'ACCEPTEE'" style="margin-top: 14px; padding-top: 14px; border-top: 1px dashed #E5E7EB;">
-          <button style="width: 100%; padding: 10px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; background: #E8942E; color: #FFFFFF; border: none; cursor: pointer; font-family: inherit;">Voir le contact</button>
+          <button (click)="openContactModal(demande)" style="width: 100%; padding: 10px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; background: #E8942E; color: #FFFFFF; border: none; cursor: pointer; font-family: inherit;">Voir le contact</button>
         </div>
 
       </div>
@@ -98,7 +98,7 @@
     <!-- Pagination Controls -->
     <div *ngIf="totalPages > 1" style="display: flex; justify-content: center; align-items: center; padding: 16px; gap: 8px; border-top: 1px solid #E5E7EB; background: #F9FAFB;">
       <button (click)="prevPage()" [disabled]="currentPage === 1" style="padding: 6px 12px; border-radius: 6px; border: 1px solid #D1D5DB; background: #FFFFFF; cursor: pointer; color: #4B5563; font-weight: 500;" [style.opacity]="currentPage === 1 ? '0.5' : '1'">Précédent</button>
-      
+
       <div style="display: flex; gap: 4px;">
         <button *ngFor="let page of pages" (click)="goToPage(page)" [style.background]="currentPage === page ? '#E8942E' : '#FFFFFF'" [style.color]="currentPage === page ? '#FFFFFF' : '#4B5563'" [style.border]="currentPage === page ? '1px solid #E8942E' : '1px solid #D1D5DB'" style="width: 32px; height: 32px; border-radius: 6px; cursor: pointer; font-weight: 600; display: flex; align-items: center; justify-content: center;">
           {{ page }}
@@ -118,6 +118,124 @@
       </svg>
       <p style="font-size: 1rem; font-weight: 600; color: #1B3A5C; margin-bottom: 6px;">Aucune demande pour le moment</p>
       <p style="font-size: 0.85rem; color: #9CA3AF; max-width: 320px;">Trouvez un mentor et envoyez votre première demande d'accompagnement.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== MODAL - Coordonnées du Mentor ===== -->
+<div class="modal-overlay" *ngIf="showContactModal" (click)="closeContactModal()">
+  <div class="modal-container" (click)="$event.stopPropagation()">
+
+    <!-- Modal Header -->
+    <div class="modal-header">
+      <div class="modal-header-left">
+        <div class="modal-icon-wrapper" style="overflow: hidden; padding: 0;">
+          <img *ngIf="secureMentorPhotoUrl" [src]="secureMentorPhotoUrl" alt="Photo" style="width: 100%; height: 100%; object-fit: cover;">
+          <svg *ngIf="!secureMentorPhotoUrl" style="margin: 12px; width: 24px; height: 24px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+        </div>
+        <div>
+          <h3 class="modal-title">Coordonnées du Mentor</h3>
+          <p class="modal-subtitle">Contactez <strong>{{ selectedDemande?.mentorName }}</strong> pour débuter l'accompagnement</p>
+        </div>
+      </div>
+      <button class="modal-close" (click)="closeContactModal()" aria-label="Fermer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Modal Body -->
+    <div class="modal-body">
+      <div class="contact-grid">
+
+        <!-- Email -->
+        <div class="contact-item">
+          <div class="contact-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+            Email professionnel
+          </div>
+          <div class="contact-value">{{ selectedDemande?.mentorEmail || 'Non renseigné' }}</div>
+          <a [href]="'mailto:' + selectedDemande?.mentorEmail" class="contact-action" *ngIf="selectedDemande?.mentorEmail">Envoyer un mail</a>
+        </div>
+
+        <!-- Téléphone -->
+        <div class="contact-item">
+          <div class="contact-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            Numéro de téléphone
+          </div>
+          <div class="contact-value">{{ selectedDemande?.mentorTelephone || 'Non renseigné' }}</div>
+          <a [href]="'tel:' + selectedDemande?.mentorTelephone" class="contact-action" *ngIf="selectedDemande?.mentorTelephone">Appeler</a>
+        </div>
+
+        <!-- Adresse -->
+        <div class="contact-item full-width" *ngIf="selectedDemande?.mentorAdresse">
+          <div class="contact-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            Adresse
+          </div>
+          <div class="contact-value">{{ selectedDemande?.mentorAdresse }}</div>
+        </div>
+
+        <!-- CV -->
+        <div class="contact-item full-width" *ngIf="selectedDemande?.mentorCv">
+          <div class="contact-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+              <polyline points="10 9 9 9 8 9"/>
+            </svg>
+            Curriculum Vitae
+          </div>
+          <div class="contact-value" style="display: flex; gap: 8px; margin-top: 8px;">
+            <a [href]="getFileUrl(selectedDemande?.mentorCv)" target="_blank" style="padding: 6px 12px; background: #F3F4F6; color: #1B3A5C; border-radius: 6px; text-decoration: none; font-size: 0.8rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
+              <svg style="width: 16px; height: 16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              Voir
+            </a>
+            <button (click)="downloadSecureCv($event, selectedDemande?.mentorCv)" style="padding: 6px 12px; background: #E8F5EC; color: #2E8547; border: none; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; font-family: inherit;">
+              <svg style="width: 16px; height: 16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Télécharger
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="contact-notice">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="16" x2="12" y2="12"/>
+          <line x1="12" y1="8" x2="12.01" y2="8"/>
+        </svg>
+        N'hésitez pas à contacter votre mentor pour fixer un premier rendez-vous de prise de contact.
+      </div>
+    </div>
+
+    <!-- Modal Footer -->
+    <div class="modal-footer">
+      <button class="btn-close" (click)="closeContactModal()">Fermer</button>
     </div>
 
   </div>

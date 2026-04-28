@@ -55,11 +55,7 @@
             <span *ngIf="demande.statut === 'ANNULEE'" style="display: inline-block; padding: 4px 14px; border-radius: 20px; font-size: 0.65rem; font-weight: 600; background: #F0F1F3; color: #6B7280;">Annulée</span>
           </td>
           <td style="padding: 16px 24px; text-align: right;">
-            <div *ngIf="demande.statut === 'EN_ATTENTE'" style="display: flex; gap: 8px; justify-content: flex-end;">
-              <button (click)="changerStatut(demande.id, 'ACCEPTEE')" style="padding: 7px 18px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; background: #2E8547; color: #FFFFFF; border: none; cursor: pointer; font-family: inherit;">Accepter</button>
-              <button (click)="changerStatut(demande.id, 'REFUSEE')" style="padding: 7px 18px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; background: #E74C3C; color: #FFFFFF; border: none; cursor: pointer; font-family: inherit;">Refuser</button>
-            </div>
-            <span *ngIf="demande.statut !== 'EN_ATTENTE'" style="color: #B0B5BE; font-size: 0.82rem; font-style: italic;">Demande traitée</span>
+            <button (click)="openDetails(demande)" style="padding: 7px 18px; border-radius: 8px; font-size: 0.78rem; font-weight: 600; background: #F3F4F6; color: #1B3A5C; border: none; cursor: pointer; font-family: inherit; transition: all 0.2s;">Voir détails</button>
           </td>
         </tr>
       </tbody>
@@ -91,9 +87,8 @@
         </div>
 
         <!-- Actions -->
-        <div *ngIf="demande.statut === 'EN_ATTENTE'" style="display: flex; gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 1px dashed #E5E7EB;">
-          <button (click)="changerStatut(demande.id, 'ACCEPTEE')" style="flex: 1; padding: 10px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; background: #2E8547; color: #FFFFFF; border: none; cursor: pointer; font-family: inherit;">Accepter</button>
-          <button (click)="changerStatut(demande.id, 'REFUSEE')" style="flex: 1; padding: 10px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; background: #E74C3C; color: #FFFFFF; border: none; cursor: pointer; font-family: inherit;">Refuser</button>
+        <div style="margin-top: 14px; padding-top: 14px; border-top: 1px dashed #E5E7EB;">
+          <button (click)="openDetails(demande)" style="width: 100%; padding: 10px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; background: #F3F4F6; color: #1B3A5C; border: none; cursor: pointer; font-family: inherit;">Voir détails</button>
         </div>
 
       </div>
@@ -122,5 +117,81 @@
       <p style="font-size: 0.85rem; color: #9CA3AF; max-width: 320px;">Vous n'avez reçu aucune demande d'accompagnement pour le moment.</p>
     </div>
 
+  </div>
+</div>
+
+<!-- Modal Détails -->
+<div *ngIf="selectedDemande" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box;">
+  <div style="background: #FFFFFF; border-radius: 16px; width: 100%; max-width: 500px; overflow: hidden; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);">
+    
+    <!-- Modal Header -->
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; border-bottom: 1px solid #E5E7EB;">
+      <h2 style="margin: 0; font-size: 1.2rem; font-weight: 700; color: #1B3A5C;">Détails de la demande</h2>
+      <button (click)="closeDetails()" style="background: none; border: none; cursor: pointer; color: #6B7280; padding: 4px;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Modal Content -->
+    <div style="padding: 24px;">
+      
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px;">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div *ngIf="secureNovicePhotoUrl" style="width: 44px; height: 44px; border-radius: 50%; overflow: hidden; background: #E5E7EB; flex-shrink: 0; border: 2px solid #FFFFFF; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+            <img [src]="secureNovicePhotoUrl" alt="Photo" style="width: 100%; height: 100%; object-fit: cover;">
+          </div>
+          <div>
+            <p style="margin: 0; font-size: 0.85rem; color: #6B7280; font-weight: 500;">Porteur de projet</p>
+            <p style="margin: 4px 0 0 0; font-size: 1.05rem; font-weight: 700; color: #1B3A5C;">{{ selectedDemande.noviceName }}</p>
+          </div>
+        </div>
+        <div style="text-align: right;">
+          <p style="margin: 0; font-size: 0.85rem; color: #6B7280; font-weight: 500;">Date</p>
+          <p style="margin: 4px 0 0 0; font-size: 0.95rem; font-weight: 600; color: #4B5563;">{{ formatDate(selectedDemande.createdAt) }}</p>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 20px;">
+        <p style="margin: 0 0 8px 0; font-size: 0.85rem; color: #6B7280; font-weight: 500;">Statut</p>
+        <span *ngIf="selectedDemande.statut === 'EN_ATTENTE'" style="display: inline-block; padding: 6px 16px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; background: #FFF3D6; color: #C67D0A;">En attente</span>
+        <span *ngIf="selectedDemande.statut === 'ACCEPTEE'" style="display: inline-block; padding: 6px 16px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; background: #DEF5E5; color: #1D6F37;">Acceptée</span>
+        <span *ngIf="selectedDemande.statut === 'REFUSEE'" style="display: inline-block; padding: 6px 16px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; background: #FDECEC; color: #C0392B;">Refusée</span>
+        <span *ngIf="selectedDemande.statut === 'ANNULEE'" style="display: inline-block; padding: 6px 16px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; background: #F0F1F3; color: #6B7280;">Annulée</span>
+      </div>
+
+      <div style="background: #F9FAFB; border-radius: 12px; padding: 16px; border: 1px solid #E5E7EB; margin-bottom: 24px;">
+        <p style="margin: 0 0 8px 0; font-size: 0.85rem; color: #6B7280; font-weight: 500;">Message / Sujet</p>
+        <p style="margin: 0; font-size: 0.95rem; color: #374151; line-height: 1.5; white-space: pre-wrap;">{{ selectedDemande.message }}</p>
+      </div>
+
+      <!-- CV Section -->
+      <div *ngIf="selectedDemande.noviceCv" style="margin-bottom: 24px; padding-top: 16px; border-top: 1px dashed #E5E7EB;">
+        <p style="margin: 0 0 8px 0; font-size: 0.85rem; color: #6B7280; font-weight: 500;">Curriculum Vitae</p>
+        <div style="display: flex; gap: 12px;">
+          <a [href]="getFileUrl(selectedDemande.noviceCv)" target="_blank" style="padding: 8px 16px; background: #F3F4F6; color: #1B3A5C; border-radius: 8px; text-decoration: none; font-size: 0.85rem; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;">
+            <svg style="width: 16px; height: 16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            Voir le CV
+          </a>
+          <button (click)="downloadSecureCv($event, selectedDemande.noviceCv)" style="padding: 8px 16px; background: #E8F5EC; color: #2E8547; border: none; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; font-family: inherit;">
+            <svg style="width: 16px; height: 16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Télécharger
+          </button>
+        </div>
+      </div>
+
+      <!-- Actions Validation -->
+      <div *ngIf="selectedDemande.statut === 'EN_ATTENTE'" style="display: flex; gap: 12px; margin-top: 10px;">
+        <button (click)="changerStatut(selectedDemande.id, 'ACCEPTEE')" style="flex: 1; padding: 12px; border-radius: 10px; font-size: 0.9rem; font-weight: 600; background: #2E8547; color: #FFFFFF; border: none; cursor: pointer; transition: all 0.2s;">Accepter</button>
+        <button (click)="changerStatut(selectedDemande.id, 'REFUSEE')" style="flex: 1; padding: 12px; border-radius: 10px; font-size: 0.9rem; font-weight: 600; background: #E74C3C; color: #FFFFFF; border: none; cursor: pointer; transition: all 0.2s;">Refuser</button>
+      </div>
+      
+      <div *ngIf="selectedDemande.statut !== 'EN_ATTENTE'" style="display: flex; justify-content: center; margin-top: 10px;">
+        <p style="color: #6B7280; font-size: 0.9rem; font-style: italic; margin: 0;">Cette demande a déjà été traitée.</p>
+      </div>
+
+    </div>
   </div>
 </div>

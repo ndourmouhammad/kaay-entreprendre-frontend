@@ -1,6 +1,8 @@
-import { Component, OnInit, OnDestroy, inject, HostListener } from '@angular/core';
+import { Component, OnInit, inject, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { HttpClient } from '@angular/common/http';
 import { DemandeService } from '../../../core/services/demande';
+import { toBackendFileUrl } from '../../../core/utils/files';
 
 @Component({
   selector: 'app-demandes-recues',
@@ -10,7 +12,8 @@ import { DemandeService } from '../../../core/services/demande';
   styleUrl: './demandes-recues.scss'
 })
 export class DemandesRecues implements OnInit {
-  private demandeService = inject(DemandeService);
+  private readonly demandeService = inject(DemandeService);
+  private readonly http = inject(HttpClient);
 
   demandes: any[] = [];
   isLoading: boolean = true;
@@ -38,6 +41,21 @@ export class DemandesRecues implements OnInit {
 
   private checkScreenSize() {
     this.isMobile = window.innerWidth < 700;
+  }
+
+  selectedDemande: any = null;
+
+  openDetails(demande: any) {
+    this.selectedDemande = demande;
+    if (demande.novicePhoto) {
+      this.loadSecurePhoto(demande.novicePhoto);
+    } else {
+      this.secureNovicePhotoUrl = null;
+    }
+  }
+
+  closeDetails() {
+    this.selectedDemande = null;
   }
 
   chargerDemandes() {
@@ -122,9 +140,51 @@ export class DemandesRecues implements OnInit {
         if (demande) {
           demande.statut = nouveauStatut;
           this.calculerStats();
+          if (this.selectedDemande?.id === id) {
+            this.selectedDemande.statut = nouveauStatut;
+          }
         }
       },
       error: (err: any) => console.error('Erreur lors de la mise à jour', err)
+    });
+  }
+
+  // Helper pour construire l'URL complète des fichiers
+  getFileUrl(path: string): string {
+    return toBackendFileUrl(path);
+  }
+
+  secureNovicePhotoUrl: string | null = null;
+
+  loadSecurePhoto(path: string) {
+    if (!path) return;
+    const url = this.getFileUrl(path);
+    this.http.get(url, { responseType: 'blob' }).subscribe({
+      next: (blob) => {
+        if (this.secureNovicePhotoUrl) {
+          URL.revokeObjectURL(this.secureNovicePhotoUrl);
+        }
+        this.secureNovicePhotoUrl = URL.createObjectURL(blob);
+      },
+      error: (err) => console.error('Impossible de charger la photo sécurisée', err)
+    });
+  }
+
+  downloadSecureCv(e: Event, path: string) {
+    e.preventDefault();
+    if (!path) return;
+    const url = this.getFileUrl(path);
+    this.http.get(url, { responseType: 'blob' }).subscribe({
+      next: (blob) => {
+        const objectUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = objectUrl;
+        const filename = path.split('/').pop() || 'cv_novice.pdf';
+        a.download = filename;
+        a.click();
+        URL.revokeObjectURL(objectUrl);
+      },
+      error: (err) => console.error('Impossible de télécharger le CV', err)
     });
   }
 }

@@ -1,18 +1,19 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
+import { BACKEND_BASE_URL } from '../utils/files';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
-  private http = inject(HttpClient);
+  private readonly http = inject(HttpClient);
 
   // L'IP de ton serveur AWS !
   // private apiUrl = 'http://16.170.251.147:8085/api/auth';
   // private apiUrlRegister = 'http://16.170.251.147:8085/api/users';
-  private apiUrlLogin = 'http://localhost:8080/api/auth';
-  private apiUrlRegister = 'http://localhost:8080/api/users';
+  private readonly apiUrlLogin = `${BACKEND_BASE_URL}/api/auth`;
+  private readonly apiUrlRegister = `${BACKEND_BASE_URL}/api/users`;
 
   // Méthode pour se connecter
   login(credentials: any): Observable<any> {
@@ -57,7 +58,8 @@ export class AuthService {
       const payload = token.split('.')[1];
       const decodedJson = atob(payload); // 'atob' décode le Base64
       return JSON.parse(decodedJson);
-    } catch (e) {
+    } catch (error) {
+      console.error('Token JWT invalide', error);
       return null;
     }
   }

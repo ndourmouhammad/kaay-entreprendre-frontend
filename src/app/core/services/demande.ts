@@ -1,15 +1,16 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { BACKEND_BASE_URL } from '../utils/files';
 
 @Injectable({
   providedIn: 'root'
 })
 export class DemandeService {
-  private http = inject(HttpClient);
+  private readonly http = inject(HttpClient);
 
   //
-  private apiUrl = 'http://localhost:8080/api/demandes';
+  private readonly apiUrl = `${BACKEND_BASE_URL}/api/demandes`;
 
   // Récupérer les demandes du Novice connecté
   getMesDemandes(): Observable<any[]> {

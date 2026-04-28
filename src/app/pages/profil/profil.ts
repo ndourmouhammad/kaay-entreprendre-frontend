@@ -3,6 +3,8 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { AuthService } from '../../core/services/auth';
+import { getRoleLabel, RoleLike } from '../../core/utils/roles';
+import { toBackendFileUrl } from '../../core/utils/files';
 
 @Component({
   selector: 'app-profil',
@@ -12,8 +14,8 @@ import { AuthService } from '../../core/services/auth';
   styleUrl: './profil.scss'
 })
 export class Profil implements OnInit, OnDestroy {
-  private authService = inject(AuthService);
-  private http = inject(HttpClient);
+  private readonly authService = inject(AuthService);
+  private readonly http = inject(HttpClient);
   
   profil: any = null;
   isLoading: boolean = true;
@@ -83,7 +85,7 @@ export class Profil implements OnInit, OnDestroy {
 
   downloadSecureCv(e: Event) {
     e.preventDefault();
-    if (!this.profil || !this.profil.cv) return;
+    if (!this.profil?.cv) return;
     const url = this.getFileUrl(this.profil.cv);
     // On télécharge le CV avec le token via HttpClient
     this.http.get(url, { responseType: 'blob' }).subscribe({
@@ -158,7 +160,7 @@ export class Profil implements OnInit, OnDestroy {
       next: (updatedProfile) => {
         // Recharge le profil ou met à jour localement
         this.profil = { ...this.profil, ...this.editData };
-        if (updatedProfile && updatedProfile.name) {
+        if (updatedProfile?.name) {
           this.profil = updatedProfile;
         }
         // Si on a choisi une nouvelle photo/CV on peut recharger complètement la page ou le profil 
@@ -182,21 +184,11 @@ export class Profil implements OnInit, OnDestroy {
 
   // Helper pour construire l'URL complète des fichiers (photo, cv)
   getFileUrl(path: string): string {
-    if (!path) return '';
-    if (path.startsWith('http://') || path.startsWith('https://') || path.startsWith('data:')) {
-      return path;
-    }
-    const baseUrl = 'http://localhost:8080';
-    return path.startsWith('/') ? `${baseUrl}${path}` : `${baseUrl}/${path}`;
+    return toBackendFileUrl(path);
   }
 
-  getRoleLabel(roles: any[]): string {
-    if (!roles || roles.length === 0) return 'Utilisateur';
-    const role = typeof roles[0] === 'string' ? roles[0] : roles[0].authority || roles[0].name;
-    if (role.includes('MENTOR')) return 'Mentor';
-    if (role.includes('NOVICE')) return 'Novice';
-    if (role.includes('ADMIN')) return 'Administrateur';
-    return role.replace('ROLE_', '');
+  getRoleLabel(roles: RoleLike[]): string {
+    return getRoleLabel(roles);
   }
 
   getInitials(name: string): string {
@@ -209,7 +201,7 @@ export class Profil implements OnInit, OnDestroy {
     const colors = ['#1B3A5C', '#E8942E', '#2E8547', '#8E44AD', '#2C3E50', '#E74C3C', '#16A085', '#D35400'];
     let hash = 0;
     for (let i = 0; i < name.length; i++) {
-      hash = name.charCodeAt(i) + ((hash << 5) - hash);
+      hash = (name.codePointAt(i) ?? 0) + ((hash << 5) - hash);
     }
     return colors[Math.abs(hash) % colors.length];
   }

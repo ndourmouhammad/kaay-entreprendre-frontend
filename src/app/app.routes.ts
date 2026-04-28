@@ -10,6 +10,7 @@ import { DemandesRecues } from './pages/mentor/demandes-recues/demandes-recues';
 import { MesNovices } from './pages/mentor/mes-novices/mes-novices';
 import { Profil } from './pages/profil/profil';
 import { Home } from './pages/home/home';
+import { AdminDashboard } from './pages/admin/admin-dashboard/admin-dashboard';
 
 export const routes: Routes = [
   // Page d'accueil publique (portail SaaS)
@@ -30,7 +31,8 @@ export const routes: Routes = [
       { path: 'mes-demandes', component: MesDemandes },
       { path: 'demandes-recues', component: DemandesRecues },
       { path: 'mes-novices', component: MesNovices },
-      { path: 'profil', component: Profil }
+      { path: 'profil', component: Profil },
+      { path: 'admin-dashboard', component: AdminDashboard }
     ]
   }
 ];

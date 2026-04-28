@@ -21,6 +21,7 @@ export class TrouverMentor implements OnInit {
 
   // Modal state
   showModal: boolean = false;
+  modalStep: 'VIEW' | 'SEND' = 'VIEW';
   selectedMentor: any = null;
   demandeMessage: string = '';
   isSending: boolean = false;
@@ -73,6 +74,7 @@ export class TrouverMentor implements OnInit {
   // Modal
   openModal(mentor: any) {
     this.selectedMentor = mentor;
+    this.modalStep = 'VIEW';
     this.demandeMessage = '';
     this.sendSuccess = false;
     this.sendError = '';
@@ -80,6 +82,10 @@ export class TrouverMentor implements OnInit {
     this.showModal = true;
     // Empêcher le scroll du body
     document.body.style.overflow = 'hidden';
+  }
+
+  goToDemande() {
+    this.modalStep = 'SEND';
   }
 
   closeModal() {
