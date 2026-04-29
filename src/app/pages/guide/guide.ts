@@ -2,22 +2,8 @@ import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../core/services/auth';
-import { EtapePayload, GuidePayload, GuideService } from '../../core/services/guide';
-
-interface EtapeItem {
-  id?: number;
-  titre: string;
-  description: string;
-}
-
-interface GuideItem {
-  id: number;
-  titre: string;
-  contenu: string;
-  mentorName?: string | null;
-  createdAt?: string | null;
-  etapes: EtapeItem[];
-}
+import { GuideService } from '../../core/services/guide';
+import { EtapePayload, EtapeResponse, GuidePayload, GuideResponse } from '../../core/models/guide.model';
 
 @Component({
   selector: 'app-guide',
@@ -31,7 +17,7 @@ export class Guide implements OnInit {
   private readonly authService = inject(AuthService);
   private readonly guideService = inject(GuideService);
 
-  guides: GuideItem[] = [];
+  guides: GuideResponse[] = [];
   isLoading = true;
   isSaving = false;
   errorMessage = '';
@@ -59,7 +45,7 @@ export class Guide implements OnInit {
 
     this.guideService.getAllGuides().subscribe({
       next: (items) => {
-        this.guides = (items ?? []).map((item: any) => this.mapGuide(item));
+        this.guides = (items ?? []).map((item) => this.mapGuide(item));
         if (this.expandedGuideId !== null) {
           const exists = this.guides.some((guide) => guide.id === this.expandedGuideId);
           if (!exists) {
@@ -130,7 +116,7 @@ export class Guide implements OnInit {
     });
   }
 
-  trackGuide(_: number, item: GuideItem): number {
+  trackGuide(_: number, item: GuideResponse): number {
     return item.id;
   }
 
@@ -166,14 +152,14 @@ export class Guide implements OnInit {
     globalThis.localStorage.removeItem(this.expandedGuideStorageKey);
   }
 
-  private mapGuide(item: any): GuideItem {
+  private mapGuide(item: GuideResponse): GuideResponse {
     return {
       id: Number(item?.id ?? 0),
       titre: item?.titre ?? 'Guide',
       contenu: item?.contenu ?? '',
       mentorName: item?.mentorName ?? null,
       createdAt: item?.createdAt ?? null,
-      etapes: (item?.etapes ?? []).map((etape: any) => ({
+      etapes: (item?.etapes ?? []).map((etape: EtapeResponse) => ({
         id: etape?.id,
         titre: etape?.titre ?? 'Etape',
         description: etape?.description ?? ''

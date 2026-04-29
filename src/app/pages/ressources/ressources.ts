@@ -2,17 +2,8 @@ import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../core/services/auth';
-import { RessourceService, RessourcePayload } from '../../core/services/ressource';
-
-interface RessourceItem {
-  id: number;
-  titre: string;
-  description: string;
-  type: string;
-  url: string;
-  createdAt?: string | null;
-  auteur?: string | null;
-}
+import { RessourceService } from '../../core/services/ressource';
+import { RessourcePayload, RessourceResponse } from '../../core/models/ressource.model';
 
 @Component({
   selector: 'app-ressources',
@@ -25,7 +16,7 @@ export class Ressources implements OnInit {
   private readonly authService = inject(AuthService);
   private readonly ressourceService = inject(RessourceService);
 
-  ressources: RessourceItem[] = [];
+  ressources: RessourceResponse[] = [];
   isLoading = true;
   isSaving = false;
   errorMessage = '';
@@ -53,7 +44,7 @@ export class Ressources implements OnInit {
 
     this.ressourceService.getAllRessources().subscribe({
       next: (items) => {
-        this.ressources = (items ?? []).map((item: any) => this.mapRessource(item));
+        this.ressources = (items ?? []).map((item) => this.mapRessource(item));
         this.isLoading = false;
       },
       error: () => {
@@ -102,7 +93,7 @@ export class Ressources implements OnInit {
     });
   }
 
-  startEdit(ressource: RessourceItem): void {
+  startEdit(ressource: RessourceResponse): void {
     if (!this.isMentor) return;
     this.editingId = ressource.id;
     this.formModel = {
@@ -144,7 +135,7 @@ export class Ressources implements OnInit {
     });
   }
 
-  trackById(_: number, item: RessourceItem): number {
+  trackById(_: number, item: RessourceResponse): number {
     return item.id;
   }
 
@@ -153,7 +144,7 @@ export class Ressources implements OnInit {
     this.formModel = { titre: '', description: '', type: '', url: '' };
   }
 
-  private mapRessource(item: any): RessourceItem {
+  private mapRessource(item: RessourceResponse): RessourceResponse {
     return {
       id: Number(item?.id ?? 0),
       titre: item?.titre ?? item?.title ?? 'Ressource sans titre',

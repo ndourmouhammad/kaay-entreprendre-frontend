@@ -1,5 +1,16 @@
 <div class="dashboard-welcome">
   <div class="welcome-icon">🚀</div>
-  <h2 class="welcome-title">Bienvenue sur votre espace !</h2>
-  <p class="welcome-text">Votre tableau de bord est prêt. Choisissez une section dans le menu pour commencer.</p>
+  <h2 class="welcome-title">Bienvenue {{ userName }} !</h2>
+  <p class="welcome-text">
+    Vous etes connecte en tant que <strong>{{ roleLabel }}</strong>.
+    Voici quelques actions recommandees pour bien demarrer.
+  </p>
+</div>
+
+<div class="actions-grid">
+  <article class="action-card" *ngFor="let action of roleActions">
+    <h3>{{ action.title }}</h3>
+    <p>{{ action.description }}</p>
+    <a [routerLink]="action.route" class="action-link">{{ action.cta }}</a>
+  </article>
 </div>

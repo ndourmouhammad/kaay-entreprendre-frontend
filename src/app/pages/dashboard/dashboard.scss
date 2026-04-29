@@ -3,8 +3,8 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 400px;
-  padding: 48px;
+  min-height: 220px;
+  padding: 24px;
   text-align: center;
 }
 
@@ -24,7 +24,49 @@
 .welcome-text {
   font-size: 0.95rem;
   color: var(--color-gray-500, #6B7280);
-  max-width: 400px;
+  max-width: 560px;
+}
+
+.actions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.action-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 16px;
+  display: grid;
+  gap: 10px;
+}
+
+.action-card h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: #1b3a4b;
+}
+
+.action-card p {
+  margin: 0;
+  color: #4b5563;
+  font-size: 0.9rem;
+}
+
+.action-link {
+  justify-self: start;
+  text-decoration: none;
+  background: #e8a838;
+  color: #1b3a4b;
+  font-weight: 700;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: opacity 160ms ease;
+}
+
+.action-link:hover {
+  opacity: 0.9;
 }
 
 @keyframes float {

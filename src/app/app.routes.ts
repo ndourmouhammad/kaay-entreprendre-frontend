@@ -13,6 +13,7 @@ import { Home } from './pages/home/home';
 import { AdminDashboard } from './pages/admin/admin-dashboard/admin-dashboard';
 import { Ressources } from './pages/ressources/ressources';
 import { Guide } from './pages/guide/guide';
+import { Forum } from './pages/forum/forum';
 
 export const routes: Routes = [
   // Page d'accueil publique (portail SaaS)
@@ -35,6 +36,7 @@ export const routes: Routes = [
       { path: 'mes-novices', component: MesNovices },
       { path: 'ressources', component: Ressources },
       { path: 'guide', component: Guide },
+      { path: 'forum', component: Forum },
       { path: 'profil', component: Profil },
       { path: 'admin-dashboard', component: AdminDashboard }
     ]

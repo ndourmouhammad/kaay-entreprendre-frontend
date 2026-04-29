@@ -1,0 +1,102 @@
+<div class="forum-page">
+  <div class="card">
+    <h2>Forum communautaire</h2>
+    <p>Echangez avec les autres utilisateurs, posez vos questions et partagez vos conseils.</p>
+  </div>
+
+  <div class="card">
+    <h3>{{ editingSujetId ? 'Modifier le sujet' : 'Nouveau sujet' }}</h3>
+    <form (ngSubmit)="submitSujet()">
+      <div class="field">
+        <label for="titre">Titre</label>
+        <input id="titre" name="titre" [(ngModel)]="sujetForm.titre" required />
+      </div>
+      <div class="field">
+        <label for="contenu">Contenu</label>
+        <textarea id="contenu" name="contenu" rows="4" [(ngModel)]="sujetForm.contenu" required></textarea>
+      </div>
+      <div class="actions">
+        <button type="submit" [disabled]="isSaving">
+          {{ isSaving ? 'Enregistrement...' : (editingSujetId ? 'Mettre a jour' : 'Publier') }}
+        </button>
+        <button type="button" class="secondary" *ngIf="editingSujetId" (click)="cancelEditSujet()">Annuler</button>
+      </div>
+    </form>
+  </div>
+
+  <p class="feedback error" *ngIf="errorMessage">{{ errorMessage }}</p>
+  <p class="feedback success" *ngIf="successMessage">{{ successMessage }}</p>
+
+  <div class="layout">
+    <section class="card">
+      <h3>Sujets</h3>
+      <div class="loading" *ngIf="isLoading">Chargement...</div>
+      <div class="empty" *ngIf="!isLoading && sujets.length === 0">Aucun sujet pour le moment.</div>
+
+      <div class="sujets" *ngIf="!isLoading && sujets.length > 0">
+        <article
+          class="sujet-item"
+          *ngFor="let sujet of sujets; trackBy: trackSujet"
+          [class.active]="selectedSujetId === sujet.id"
+        >
+          <button type="button" class="sujet-open" (click)="openSujet(sujet.id)">
+            <strong>{{ sujet.titre }}</strong>
+            <small>{{ sujet.auteurName || 'Auteur inconnu' }}</small>
+          </button>
+
+          <div class="sujet-actions">
+            <button type="button" class="secondary" (click)="startEditSujet(sujet)">Modifier</button>
+            <button type="button" class="danger" (click)="deleteSujet(sujet.id)">Supprimer</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>Discussion</h3>
+
+      <div class="empty" *ngIf="!selectedSujet">Selectionnez un sujet pour voir les commentaires.</div>
+
+      <div *ngIf="selectedSujet">
+        <div class="discussion-head">
+          <h4>{{ selectedSujet.titre }}</h4>
+          <p>{{ selectedSujet.contenu }}</p>
+        </div>
+
+        <form (ngSubmit)="submitCommentaire()" class="comment-form">
+          <div class="field">
+            <label for="commentaire">Ajouter un commentaire</label>
+            <textarea id="commentaire" name="commentaire" rows="3" [(ngModel)]="commentaireForm.contenu" required></textarea>
+          </div>
+          <div class="actions">
+            <button type="submit">Commenter</button>
+          </div>
+        </form>
+
+        <div class="commentaires">
+          <article class="comment-item" *ngFor="let commentaire of selectedSujet.commentaires; trackBy: trackCommentaire">
+            <div class="comment-meta">
+              <strong>{{ commentaire.auteurName || 'Utilisateur' }}</strong>
+              <small *ngIf="commentaire.createdAt">{{ commentaire.createdAt | date: 'dd/MM/yyyy HH:mm' }}</small>
+            </div>
+
+            <p *ngIf="editingCommentaireId !== commentaire.id">{{ commentaire.contenu }}</p>
+
+            <div *ngIf="editingCommentaireId === commentaire.id" class="field">
+              <textarea rows="3" [(ngModel)]="editingCommentaireContent" [name]="'edit-comment-' + commentaire.id"></textarea>
+              <div class="actions">
+                <button type="button" class="secondary" (click)="saveCommentaire(commentaire.id)">Enregistrer</button>
+                <button type="button" class="secondary" (click)="cancelEditCommentaire()">Annuler</button>
+              </div>
+            </div>
+
+            <div class="comment-actions" *ngIf="editingCommentaireId !== commentaire.id">
+              <button type="button" class="secondary" (click)="startEditCommentaire(commentaire)">Modifier</button>
+              <button type="button" class="danger" (click)="deleteCommentaire(commentaire.id)">Supprimer</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
