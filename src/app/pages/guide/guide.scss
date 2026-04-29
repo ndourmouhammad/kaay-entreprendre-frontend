@@ -1,0 +1,151 @@
+.guide-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.intro-card,
+.form-card,
+.list-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+h2,
+h3,
+h4,
+h5 {
+  margin: 0 0 8px;
+  color: #1b3a4b;
+}
+
+p {
+  margin: 0;
+  color: #4b5563;
+}
+
+form {
+  display: grid;
+  gap: 12px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+label {
+  font-weight: 600;
+  color: #374151;
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 10px;
+  font: inherit;
+}
+
+.steps-header,
+.step-title,
+.actions,
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.step-actions,
+.guide-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.step-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 12px;
+  display: grid;
+  gap: 10px;
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  background: #e8a838;
+  color: #1b3a4b;
+}
+
+button.secondary {
+  background: #eef2f7;
+}
+
+button.danger {
+  background: #ef4444;
+  color: #ffffff;
+}
+
+.feedback {
+  margin: 0;
+  font-weight: 600;
+}
+
+.feedback.error {
+  color: #dc2626;
+}
+
+.feedback.success {
+  color: #166534;
+}
+
+.guide-list {
+  display: grid;
+  gap: 12px;
+}
+
+.guide-item {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.meta {
+  color: #6b7280;
+  font-size: 0.85rem;
+}
+
+.etapes ol {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+}
+
+.etapes li {
+  color: #374151;
+}
+
+.etapes span {
+  display: block;
+  margin-top: 2px;
+}
+
+.loading,
+.empty {
+  color: #6b7280;
+  padding: 12px 0;
+}

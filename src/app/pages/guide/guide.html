@@ -1,0 +1,87 @@
+<div class="guide-page">
+  <div class="intro-card">
+    <h2>Guides d'accompagnement</h2>
+    <p *ngIf="isMentor">Publiez des guides et detaillez les etapes pour vos novices.</p>
+    <p *ngIf="!isMentor">Consultez les guides et suivez les etapes recommandees par votre mentor.</p>
+  </div>
+
+  <section class="form-card" *ngIf="isMentor">
+    <h3>Ajouter un guide</h3>
+    <form (ngSubmit)="submitGuide()">
+      <div class="field">
+        <label for="titre">Titre du guide</label>
+        <input id="titre" name="titre" [(ngModel)]="formModel.titre" required />
+      </div>
+
+      <div class="field">
+        <label for="contenu">Contenu</label>
+        <textarea id="contenu" name="contenu" rows="4" [(ngModel)]="formModel.contenu" required></textarea>
+      </div>
+
+      <div class="steps-header">
+        <h4>Etapes</h4>
+      </div>
+
+      <div class="step-card" *ngFor="let etape of formModel.etapes; let i = index; trackBy: trackEtape">
+        <div class="step-title">
+          <span>Etape {{ i + 1 }}</span>
+        </div>
+        <div class="field">
+          <label [for]="'etape-titre-' + i">Titre de l'etape</label>
+          <input [id]="'etape-titre-' + i" [name]="'etape-titre-' + i" [(ngModel)]="etape.titre" required />
+        </div>
+        <div class="field">
+          <label [for]="'etape-desc-' + i">Description de l'etape</label>
+          <textarea [id]="'etape-desc-' + i" [name]="'etape-desc-' + i" rows="3" [(ngModel)]="etape.description" required></textarea>
+        </div>
+        <div class="step-actions">
+          <button type="button" class="secondary" (click)="addEtapeAfter(i)">Ajouter une etape en dessous</button>
+          <button type="button" class="danger" (click)="removeEtape(i)" [disabled]="formModel.etapes.length === 1">
+            Supprimer
+          </button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" [disabled]="isSaving">{{ isSaving ? 'Publication...' : 'Publier le guide' }}</button>
+      </div>
+    </form>
+  </section>
+
+  <p class="feedback error" *ngIf="errorMessage">{{ errorMessage }}</p>
+  <p class="feedback success" *ngIf="successMessage">{{ successMessage }}</p>
+
+  <section class="list-card">
+    <h3>Guides disponibles</h3>
+
+    <div class="loading" *ngIf="isLoading">Chargement des guides...</div>
+    <div class="empty" *ngIf="!isLoading && guides.length === 0">Aucun guide disponible pour le moment.</div>
+
+    <div class="guide-list" *ngIf="!isLoading && guides.length > 0">
+      <article class="guide-item" *ngFor="let guide of guides; trackBy: trackGuide">
+        <div class="meta">
+          <span *ngIf="guide.mentorName">Par {{ guide.mentorName }}</span>
+          <span *ngIf="guide.createdAt">{{ guide.createdAt | date: 'dd/MM/yyyy' }}</span>
+        </div>
+
+        <div class="guide-head">
+          <h4>{{ guide.titre }}</h4>
+          <button type="button" class="secondary" (click)="toggleDetails(guide.id)">
+            {{ isExpanded(guide.id) ? 'Masquer details' : 'Afficher details' }}
+          </button>
+        </div>
+
+        <div class="etapes" *ngIf="isExpanded(guide.id)">
+          <p>{{ guide.contenu }}</p>
+          <h5>Etapes</h5>
+          <ol>
+            <li *ngFor="let etape of guide.etapes">
+              <strong>{{ etape.titre }}</strong>
+              <span>{{ etape.description }}</span>
+            </li>
+          </ol>
+        </div>
+      </article>
+    </div>
+  </section>
+</div>
