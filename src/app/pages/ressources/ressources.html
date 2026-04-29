@@ -1,0 +1,79 @@
+<div class="ressources-page">
+  <div class="intro-card">
+    <h2>Ressources partagees</h2>
+    <p *ngIf="isMentor">Publiez vos ressources pour accompagner vos novices.</p>
+    <p *ngIf="!isMentor">Consultez les ressources partagees par votre mentor.</p>
+  </div>
+
+  <section class="form-card" *ngIf="isMentor">
+    <h3>{{ editingId ? 'Modifier une ressource' : 'Ajouter une ressource' }}</h3>
+
+    <form (ngSubmit)="submitForm()">
+      <div class="field">
+        <label for="titre">Titre</label>
+        <input id="titre" name="titre" [(ngModel)]="formModel.titre" required />
+      </div>
+
+      <div class="field">
+        <label for="description">Description</label>
+        <textarea id="description" name="description" rows="4" [(ngModel)]="formModel.description" required></textarea>
+      </div>
+
+      <div class="field">
+        <label for="type">Type</label>
+        <select id="type" name="type" [(ngModel)]="formModel.type" required>
+          <option value="" disabled>Selectionner un type</option>
+          <option value="Video">Video</option>
+          <option value="Article">Article</option>
+          <option value="Outil">Outil</option>
+          <option value="Document">Document</option>
+          <option value="Autre">Autre</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="url">Lien (URL)</label>
+        <input id="url" name="url" [(ngModel)]="formModel.url" placeholder="https://..." required />
+      </div>
+
+      <div class="actions">
+        <button type="submit" [disabled]="isSaving">
+          {{ isSaving ? 'Enregistrement...' : (editingId ? 'Mettre a jour' : 'Ajouter') }}
+        </button>
+        <button type="button" class="secondary" *ngIf="editingId" (click)="cancelEdit()">Annuler</button>
+      </div>
+    </form>
+  </section>
+
+  <p class="feedback error" *ngIf="errorMessage">{{ errorMessage }}</p>
+  <p class="feedback success" *ngIf="successMessage">{{ successMessage }}</p>
+
+  <section class="list-card">
+    <h3>Liste des ressources</h3>
+
+    <div class="loading" *ngIf="isLoading">Chargement des ressources...</div>
+
+    <div class="empty" *ngIf="!isLoading && ressources.length === 0">
+      Aucune ressource disponible pour le moment.
+    </div>
+
+    <div class="grid" *ngIf="!isLoading && ressources.length > 0">
+      <article class="ressource-item" *ngFor="let ressource of ressources; trackBy: trackById">
+        <div class="meta">
+          <span *ngIf="ressource.auteur">{{ ressource.auteur }}</span>
+          <span *ngIf="ressource.createdAt">{{ ressource.createdAt | date: 'dd/MM/yyyy' }}</span>
+        </div>
+
+        <h4>{{ ressource.titre }}</h4>
+        <p><strong>Type:</strong> {{ ressource.type }}</p>
+        <p>{{ ressource.description }}</p>
+
+        <div class="item-actions">
+          <a [href]="ressource.url" target="_blank" rel="noopener noreferrer">Ouvrir</a>
+          <button *ngIf="isMentor" type="button" class="secondary" (click)="startEdit(ressource)">Modifier</button>
+          <button *ngIf="isMentor" type="button" class="danger" (click)="deleteRessource(ressource.id)">Supprimer</button>
+        </div>
+      </article>
+    </div>
+  </section>
+</div>

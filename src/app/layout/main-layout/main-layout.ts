@@ -28,6 +28,7 @@ export class MainLayout implements OnInit {
     { label: 'Accueil', pageTitle: 'Accueil', route: '/dashboard', icon: 'home' },
     { label: 'Trouver un Mentor', pageTitle: 'Trouver un Mentor', route: '/trouver-mentor', icon: 'search' },
     { label: 'Mes Demandes', pageTitle: "Mes Demandes d'Accompagnement", route: '/mes-demandes', icon: 'document' },
+    { label: 'Ressources', pageTitle: 'Ressources', route: '/ressources', icon: 'resource' },
     { label: 'Forum', pageTitle: 'Forum', route: '/forum', icon: 'forum' },
     { label: 'Guide', pageTitle: 'Guide', route: '/guide', icon: 'guide' },
   ];
@@ -36,6 +37,7 @@ export class MainLayout implements OnInit {
     { label: 'Accueil', pageTitle: 'Accueil', route: '/dashboard', icon: 'home' },
     { label: 'Mes novices', pageTitle: 'Mes novices', route: '/mes-novices', icon: 'users' },
     { label: 'Demandes Reçues', pageTitle: 'Demandes Reçues', route: '/demandes-recues', icon: 'inbox' },
+    { label: 'Ressources', pageTitle: 'Mes ressources', route: '/ressources', icon: 'resource' },
     { label: 'Forum', pageTitle: 'Forum', route: '/forum', icon: 'forum' },
     { label: 'Guide', pageTitle: 'Guide', route: '/guide', icon: 'guide' },
   ];

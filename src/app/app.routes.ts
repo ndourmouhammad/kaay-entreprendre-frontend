@@ -11,6 +11,7 @@ import { MesNovices } from './pages/mentor/mes-novices/mes-novices';
 import { Profil } from './pages/profil/profil';
 import { Home } from './pages/home/home';
 import { AdminDashboard } from './pages/admin/admin-dashboard/admin-dashboard';
+import { Ressources } from './pages/ressources/ressources';
 
 export const routes: Routes = [
   // Page d'accueil publique (portail SaaS)
@@ -31,6 +32,7 @@ export const routes: Routes = [
       { path: 'mes-demandes', component: MesDemandes },
       { path: 'demandes-recues', component: DemandesRecues },
       { path: 'mes-novices', component: MesNovices },
+      { path: 'ressources', component: Ressources },
       { path: 'profil', component: Profil },
       { path: 'admin-dashboard', component: AdminDashboard }
     ]
