@@ -48,7 +48,6 @@ export class Login {
         next: (response) => {
           this.isLoading = false;
           // Si succès, on redirigera vers le dashboard
-          console.log('Connexion réussie ! Token :', response.token);
           this.router.navigate(['/dashboard']);
         },
         error: (err) => {
