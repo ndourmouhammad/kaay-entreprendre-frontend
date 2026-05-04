@@ -26,6 +26,14 @@
         <a href="#stats" style="font-size: 0.88rem; font-weight: 500; color: #4B5563; text-decoration: none;">Chiffres</a>
         <a routerLink="/login" style="font-size: 0.88rem; font-weight: 600; color: #1B3A5C; text-decoration: none;">Se connecter</a>
         <a routerLink="/register" style="display: inline-block; padding: 10px 24px; background: #E8942E; color: #FFFFFF; border-radius: 10px; font-size: 0.88rem; font-weight: 600; text-decoration: none;">S'inscrire</a>
+        <button *ngIf="showInstallButton" (click)="installPwa()" style="display: inline-flex; align-items: center; gap: 6px; padding: 10px 20px; background: #1B3A5C; color: #FFFFFF; border: none; border-radius: 10px; font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: background 0.3s;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Installer l'App
+        </button>
       </div>
 
       <!-- Mobile Burger -->
@@ -49,6 +57,14 @@
         <a routerLink="/login" style="flex: 1; text-align: center; padding: 12px; border: 2px solid #1B3A5C; border-radius: 10px; font-size: 0.88rem; font-weight: 600; color: #1B3A5C; text-decoration: none;">Se connecter</a>
         <a routerLink="/register" style="flex: 1; text-align: center; padding: 12px; background: #E8942E; border-radius: 10px; font-size: 0.88rem; font-weight: 600; color: #FFFFFF; text-decoration: none; border: 2px solid #E8942E;">S'inscrire</a>
       </div>
+      <button *ngIf="showInstallButton" (click)="installPwa()" style="width: 100%; display: flex; justify-content: center; align-items: center; gap: 8px; padding: 12px; background: #1B3A5C; color: #FFFFFF; border: none; border-radius: 10px; font-size: 0.88rem; font-weight: 600; cursor: pointer; margin-top: 4px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        Installer l'Application
+      </button>
     </div>
   </nav>
 

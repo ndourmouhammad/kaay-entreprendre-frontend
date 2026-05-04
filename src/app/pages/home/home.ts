@@ -13,6 +13,8 @@ export class Home {
   isMobileMenu = false;
   isMobile = false;
   scrolled = false;
+  deferredPrompt: any;
+  showInstallButton = false;
 
   ngOnInit() {
     this.checkScreen();
@@ -35,6 +37,33 @@ export class Home {
 
   toggleMobileMenu() {
     this.isMobileMenu = !this.isMobileMenu;
+  }
+
+  @HostListener('window:beforeinstallprompt', ['$event'])
+  onbeforeinstallprompt(e: Event) {
+    // Empêche l'affichage automatique du bandeau natif
+    e.preventDefault();
+    // Sauvegarde l'événement pour le déclencher plus tard
+    this.deferredPrompt = e;
+    // Affiche notre bouton personnalisé
+    this.showInstallButton = true;
+  }
+
+  installPwa() {
+    // Cache le bouton
+    this.showInstallButton = false;
+    // Affiche la boîte de dialogue d'installation
+    if (this.deferredPrompt) {
+      this.deferredPrompt.prompt();
+      this.deferredPrompt.userChoice.then((choiceResult: any) => {
+        if (choiceResult.outcome === 'accepted') {
+          console.log("L'utilisateur a accepté l'installation de la PWA");
+        } else {
+          console.log("L'utilisateur a refusé l'installation de la PWA");
+        }
+        this.deferredPrompt = null;
+      });
+    }
   }
 
   features = [
