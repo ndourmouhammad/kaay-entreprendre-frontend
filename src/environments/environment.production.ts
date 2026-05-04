@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  backendBaseUrl: 'http://localhost:8080',
+  backendBaseUrl: 'http://3.90.242.210:8085'
 };
