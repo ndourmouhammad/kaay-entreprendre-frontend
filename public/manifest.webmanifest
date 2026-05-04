@@ -1,6 +1,9 @@
 {
-  "name": "kaay-entreprendre-front",
-  "short_name": "kaay-entreprendre-front",
+  "name": "Kaay Entreprendre",
+  "short_name": "Kaay",
+  "description": "Plateforme d'accompagnement entrepreneurial",
+  "theme_color": "#FF7900",
+  "background_color": "#FFFFFF",
   "display": "standalone",
   "scope": "./",
   "start_url": "./",
