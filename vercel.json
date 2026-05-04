@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:match*",
+      "destination": "http://3.90.242.210:8085/api/:match*"
+    },
+    {
+      "source": "/uploads/:match*",
+      "destination": "http://3.90.242.210:8085/uploads/:match*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
